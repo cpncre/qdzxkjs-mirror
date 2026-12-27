@@ -448,6 +448,7 @@ section {
 
 .about-image .image-box {
   max-height: 375px;
+  aspect-ratio: 16 / 9;
 }
 
 .image-box,
