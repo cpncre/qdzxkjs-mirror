@@ -20,4 +20,4 @@
 ## 分支说明
 
 - `main`：源站镜像主分支，除本说明、`.gitattributes`、`.nojekyll` 与 `mirror-manifest.json` 外，与线上文件逐字节一致。
-- `gh-pages`：GitHub Pages 预览分支，内容与 `main` 相同，仅把站内根路径链接（如 `/news`）改写为相对路径（`news.html`），以便在 <https://cpncre.github.io/qdzxkjs-mirror/> 正常浏览。
+- `gh-pages`：GitHub Pages 预览分支，内容与 `main` 相同，但按目录结构组织为与源站一致的干净链接（`/news` `/join` `/live` `/tools` `/timer` `/atc` `/convert`，分别对应 `news/index.html` 等目录页，并用 `<base href="../">` 指回根目录资源），根目录保留 `news.html` 等页面作为自动跳转入口，以便在 <https://cpncre.github.io/qdzxkjs-mirror/> 正常浏览。
