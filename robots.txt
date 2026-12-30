@@ -1,0 +1,7 @@
+# 钱东中学科技社 · 搜索引擎抓取规则
+User-agent: *
+Allow: /
+Disallow: /live-upload.py
+Disallow: /myserver.py
+
+Sitemap: https://qdzxkjs.top/sitemap.xml
