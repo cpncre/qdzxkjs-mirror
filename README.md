@@ -16,3 +16,8 @@
 
 - 镜像内容跟随源站更新，逐文件保持与线上一致（仅本说明文件除外）。
 - 源站地址：<https://qdzxkjs.top/>
+
+## 分支说明
+
+- `main`：源站镜像主分支，除本说明、`.gitattributes`、`.nojekyll` 与 `mirror-manifest.json` 外，与线上文件逐字节一致。
+- `gh-pages`：GitHub Pages 预览分支，内容与 `main` 相同，仅把站内根路径链接（如 `/news`）改写为相对路径（`news.html`），以便在 <https://cpncre.github.io/qdzxkjs-mirror/> 正常浏览。
