@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<base href="../">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070A0E">
+<title>音频转换 · MP3 / WAV 格式转换｜钱东中学科技社</title>
+<meta name="description" content="钱东中学科技社实用工具：音频转换。把 MP3、WAV、M4A、OGG 等音频转换成 MP3 或 WAV，可选采样率、声道与码率，全部在本机浏览器完成，音频不会上传服务器。">
+<link rel="canonical" href="https://qdzxkjs.top/audio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="钱东中学科技社 | Innovation &amp; Technology Club">
+<meta property="og:title" content="音频转换 · MP3 / WAV 格式转换">
+<meta property="og:description" content="把 MP3、WAV、M4A、OGG 等音频转换成 MP3 或 WAV，可选采样率、声道与码率，在本机浏览器完成，音频不会上传服务器。">
+<meta property="og:url" content="https://qdzxkjs.top/audio">
+<meta property="og:image" content="https://qdzxkjs.top/images/share-cover.jpg?v=2">
+<meta property="og:locale" content="zh_CN">
+<link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%23FF7AB6'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='900' text-anchor='middle' fill='%23300A1C'%3E🎵%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#070A0E;
+    --text:#F2F6F4;
+    --muted:#8C9AA5;
+    --muted-2:#7A8894;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.15);
+    --lime:#D5FF43;
+    --cyan:#58E1DC;
+    --accent:#FF7AB6;
+    --accent-rgb:255,122,182;
+    --red:#FF6147;
+    --card-radius:26px;
+    --font-display:"Bahnschrift","DIN Alternate","Avenir Next Condensed","Segoe UI",system-ui,sans-serif;
+    --font-body:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+    --font-mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  [hidden]{display:none !important;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;min-width:320px;min-height:100vh;min-height:100dvh;
+    background:
+      radial-gradient(1100px 620px at 6% -10%, rgba(255,122,182,.13), transparent 62%),
+      radial-gradient(900px 560px at 100% 0%, rgba(183,155,255,.09), transparent 58%),
+      radial-gradient(900px 640px at 55% 112%, rgba(88,225,220,.06), transparent 62%),
+      var(--bg);
+    color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#300A1C;}
+  button,input,audio,select{font-family:inherit;}
+  button,input,select{-webkit-tap-highlight-color:transparent;}
+  button{touch-action:manipulation;}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .bg-grid{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.032) 1px, transparent 1px);
+    background-size:54px 54px;
+    -webkit-mask-image:radial-gradient(ellipse 92% 72% at 42% 26%, #000 12%, transparent 78%);
+    mask-image:radial-gradient(ellipse 92% 72% at 42% 26%, #000 12%, transparent 78%);
+  }
+  .app{position:relative;z-index:1;width:min(100%, 900px);margin:0 auto;padding:22px 24px 30px;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;}
+  .brand{display:flex;align-items:center;gap:13px;min-width:0;}
+  .brand__mark{
+    flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#300A1C;font-size:24px;
+    background:linear-gradient(160deg,#FFC7E0 0%,#FF7AB6 52%,#E0509A 100%);
+    box-shadow:0 10px 28px rgba(255,122,182,.26), inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(0,0,0,.14);
+  }
+  .brand__copy{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .brand__eyebrow{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.19em;color:var(--muted-2);white-space:nowrap;}
+  .brand h1{margin:0;font-size:21px;font-weight:800;line-height:1.15;letter-spacing:.01em;color:var(--text);white-space:nowrap;}
+  .topbar__right{display:flex;align-items:center;gap:9px;flex:none;}
+  .icon-btn{
+    height:42px;padding:0 13px;border-radius:13px;border:1px solid var(--line);
+    background:rgba(255,255,255,.035);color:#DCE5EB;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;
+    transition:background .2s ease,border-color .2s ease,color .2s ease,transform .1s ease;
+  }
+  .icon-btn:hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.2);color:#fff;}
+  .icon-btn svg{width:18px;height:18px;}
+  .icon-btn__icon{display:grid;place-items:center;}
+
+  .panel{
+    position:relative;border-radius:var(--card-radius);border:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(20,28,36,.92) 0%, rgba(12,17,23,.95) 100%);
+    box-shadow:0 24px 60px rgba(0,0,0,.35);padding:22px;
+  }
+  .panel + .panel{margin-top:16px;}
+
+  .dropzone{
+    position:relative;border:1.5px dashed rgba(255,255,255,.18);border-radius:18px;
+    background:rgba(255,255,255,.025);padding:26px 18px;text-align:center;cursor:pointer;
+    transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
+  }
+  .dropzone:hover{border-color:rgba(var(--accent-rgb),.55);background:rgba(var(--accent-rgb),.05);}
+  .dropzone.is-over{border-color:var(--accent);background:rgba(var(--accent-rgb),.1);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.12);}
+  .dropzone__ico{font-size:32px;line-height:1;margin-bottom:8px;}
+  .dropzone__title{font-size:15.5px;font-weight:800;color:#FBEDF4;}
+  .dropzone__sub{margin-top:5px;font-size:12.5px;color:var(--muted);}
+
+  .pickinfo{
+    margin-top:12px;padding:12px 13px;border-radius:15px;
+    border:1px solid rgba(var(--accent-rgb),.3);background:rgba(var(--accent-rgb),.07);
+  }
+  .pickrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .pickname{font-size:13.5px;font-weight:700;color:#FBE3EF;word-break:break-all;line-height:1.45;}
+  .pickmeta{margin-top:3px;font-size:12px;color:#D9B8C8;font-family:var(--font-mono);}
+  .pickinfo audio{margin-top:10px;width:100%;height:42px;display:block;}
+  .linkbtn{
+    background:none;border:0;padding:4px 6px;color:var(--muted);font-size:12.5px;font-weight:600;
+    cursor:pointer;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;
+  }
+  .linkbtn:hover{color:#FFC7E0;background:rgba(var(--accent-rgb),.08);}
+
+  .settings{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-top:16px;}
+  .numfield{display:flex;flex-direction:column;gap:6px;min-width:0;}
+  .numfield__label{font-size:12.5px;font-weight:600;color:var(--muted);}
+  select{
+    height:44px;padding:0 34px 0 12px;border-radius:13px;border:1px solid var(--line-strong);
+    background:rgba(255,255,255,.035);color:#FBEDF4;font-size:13.5px;font-weight:600;cursor:pointer;
+    appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239FB0BC' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center;background-size:16px;
+  }
+  select:focus{outline:none;border-color:rgba(var(--accent-rgb),.55);}
+  select option{background:#111922;color:#FBEDF4;}
+
+  .seg{display:inline-flex;padding:4px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);gap:4px;}
+  .seg__btn{
+    height:38px;padding:0 18px;border-radius:10px;border:0;background:transparent;color:#9FB0BC;
+    font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s ease,color .2s ease;
+  }
+  .seg__btn:hover{color:#fff;}
+  .seg__btn.is-active{background:rgba(var(--accent-rgb),.16);color:#FFC7E0;box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.34);}
+
+  .actions{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap;}
+  .btn-go{
+    flex:1;min-width:180px;height:52px;border:0;border-radius:16px;cursor:pointer;
+    font-size:16.5px;font-weight:800;letter-spacing:.02em;color:#300A1C;
+    background:linear-gradient(180deg,#FFD3E7 0%,#FF9EC8 58%,#FF7AB6 100%);
+    box-shadow:0 12px 30px rgba(255,122,182,.2), inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(0,0,0,.12);
+    transition:filter .2s ease,transform .12s ease,opacity .2s ease;
+  }
+  .btn-go:hover:not(:disabled){filter:brightness(1.04);}
+  .btn-go:active:not(:disabled){transform:translateY(2px);}
+  .btn-go:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(.35);box-shadow:none;}
+  .btn-ghost{
+    height:52px;padding:0 18px;border-radius:16px;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);
+    color:#DCE5EB;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+    transition:background .2s ease,border-color .2s ease,opacity .2s ease,color .2s ease;
+  }
+  .btn-ghost:hover:not(:disabled){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24);color:#fff;}
+  .btn-ghost:active:not(:disabled){transform:translateY(1px);}
+  .btn-ghost:disabled{opacity:.35;cursor:not-allowed;}
+
+  .status{
+    margin-top:14px;padding:11px 14px;border-radius:14px;font-size:13px;line-height:1.6;
+    border:1px solid var(--line);background:rgba(255,255,255,.035);color:#C9D5DE;
+    display:flex;align-items:center;gap:9px;
+  }
+  .status::before{content:"";width:8px;height:8px;border-radius:50%;flex:none;background:var(--cyan);box-shadow:0 0 0 4px rgba(88,225,220,.15);}
+  .status[data-kind="busy"]::before{background:var(--accent);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.15);animation:pulse 1.1s ease-in-out infinite;}
+  .status[data-kind="ok"]{border-color:rgba(213,255,67,.35);background:rgba(213,255,67,.06);color:#E7FBC0;}
+  .status[data-kind="ok"]::before{background:var(--lime);box-shadow:0 0 0 4px rgba(213,255,67,.15);}
+  .status[data-kind="err"]{border-color:rgba(255,97,71,.4);background:rgba(255,97,71,.08);color:#FFC7BC;}
+  .status[data-kind="err"]::before{background:var(--red);box-shadow:0 0 0 4px rgba(255,97,71,.15);}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+
+  .out-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+  .out-title{font-size:14px;font-weight:800;color:#FBE3EF;}
+  .out-name{font-size:14px;font-weight:800;color:#FFD3E7;word-break:break-all;line-height:1.5;}
+  .out-meta{margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.6;}
+  .out-meta b{color:#FFC7E0;font-family:var(--font-mono);}
+  .out-audio{width:100%;height:44px;display:block;margin-top:12px;}
+  .out-actions{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap;}
+
+  .note{margin:16px 0 0;font-size:12px;line-height:1.75;color:var(--muted);}
+  .tips{margin:16px 0 0;font-size:12px;line-height:1.7;color:var(--muted-2);text-align:center;}
+
+  @media (max-width: 760px){
+    .app{padding:16px 14px 24px;}
+    .topbar{margin-bottom:14px;gap:10px;}
+    .brand{gap:10px;}
+    .brand__mark{width:38px;height:38px;border-radius:12px;font-size:20px;}
+    .brand__eyebrow{font-size:8px;letter-spacing:.13em;}
+    .brand h1{font-size:17px;}
+    .icon-btn{height:38px;padding:0 11px;border-radius:11px;}
+    .icon-btn__label{display:none;}
+    .panel{padding:16px 14px;border-radius:22px;}
+    .dropzone{padding:22px 12px;}
+    .settings{gap:14px;}
+    .settings .numfield{flex:1 1 100%;min-width:0;width:100%;}
+    .settings .numfield select{width:100%;min-width:0;}
+    .settings .seg{width:100%;}
+    .seg__btn{flex:1;padding:0 8px;}
+    .actions{gap:8px;}
+    .btn-go{min-width:100%;height:50px;font-size:16px;}
+    .btn-ghost{flex:1;min-width:calc(50% - 4px);height:46px;padding:0 10px;font-size:13.5px;}
+  }
+  @media (max-width: 380px){
+    .brand h1{font-size:15.5px;}
+    .brand__mark{width:34px;height:34px;font-size:18px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand__mark" aria-hidden="true">🎵</div>
+      <div class="brand__copy">
+        <span class="brand__eyebrow">AUDIO CONVERTER</span>
+        <h1>音频转换</h1>
+      </div>
+    </div>
+    <div class="topbar__right">
+      <a class="icon-btn" id="backToolsBtn" href="tools/" title="返回实用工具" aria-label="返回实用工具">
+        <span class="icon-btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+        </span>
+        <span class="icon-btn__label">返回工具</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-label="音频转换设置">
+      <div class="dropzone" id="dropZone" role="button" tabindex="0" aria-label="选择或拖入音频文件">
+        <div class="dropzone__ico" aria-hidden="true">🎵</div>
+        <div class="dropzone__title">点击选择音频，或把音频拖到这里</div>
+        <div class="dropzone__sub">支持 MP3 / WAV / M4A / OGG / FLAC 等浏览器能播放的音频，一次处理一个文件</div>
+        <input id="fileInput" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.opus,.webm" hidden>
+      </div>
+
+      <div class="pickinfo" id="pickInfo" hidden>
+        <div class="pickrow">
+          <div>
+            <div class="pickname" id="pickName"></div>
+            <div class="pickmeta" id="pickMeta"></div>
+          </div>
+          <button class="linkbtn" id="repickBtn" type="button">重新选择</button>
+        </div>
+        <audio id="srcAudio" controls preload="metadata"></audio>
+      </div>
+
+      <div class="settings">
+        <div class="numfield">
+          <span class="numfield__label">输出格式</span>
+          <div class="seg" id="fmtSeg" role="group" aria-label="输出格式">
+            <button class="seg__btn is-active" type="button" data-fmt="wav">WAV（无损）</button>
+            <button class="seg__btn" type="button" data-fmt="mp3">MP3（体积小）</button>
+          </div>
+        </div>
+        <div class="numfield">
+          <label class="numfield__label" for="rateSel">采样率</label>
+          <select id="rateSel">
+            <option value="44100" selected>44100 Hz（标准）</option>
+            <option value="48000">48000 Hz（高品质）</option>
+            <option value="22050">22050 Hz（更小）</option>
+            <option value="16000">16000 Hz（语音）</option>
+          </select>
+        </div>
+        <div class="numfield">
+          <label class="numfield__label" for="chSel">声道</label>
+          <select id="chSel">
+            <option value="keep" selected>保持原声道</option>
+            <option value="mono">单声道</option>
+            <option value="stereo">双声道</option>
+          </select>
+        </div>
+        <div class="numfield" id="kbpsField" hidden>
+          <label class="numfield__label" for="kbpsSel">MP3 码率</label>
+          <select id="kbpsSel">
+            <option value="128">128 kbps（小）</option>
+            <option value="192" selected>192 kbps（推荐）</option>
+            <option value="320">320 kbps（高）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-go" id="convertBtn" type="button" disabled>开始转换</button>
+        <button class="btn-ghost" id="clearBtn" type="button" disabled>清空</button>
+      </div>
+
+      <div class="status" id="statusBox" hidden role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="resultPanel" hidden aria-label="转换结果">
+      <div class="out-head"><span class="out-title">转换完成</span></div>
+      <div class="out-name" id="outName"></div>
+      <div class="out-meta" id="outMeta"></div>
+      <audio id="outAudio" class="out-audio" controls preload="metadata"></audio>
+      <div class="out-actions">
+        <a class="btn-go" id="downloadBtn" href="#" download style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;">下载转换后的文件</a>
+      </div>
+    </section>
+
+    <p class="note">说明：WAV 是无损格式，体积较大但兼容所有剪辑软件；MP3 是有损压缩，体积小，适合分享。MP3 编码第一次使用需要在线加载开源的 lamejs 编码器（约 150 KB），如果网络加载失败可以先用 WAV。浏览器无法解码的格式（如部分加密音乐文件）会提示转换失败。</p>
+    <p class="tips">📌 所有转换都在本机浏览器完成，音频不会上传到任何服务器。</p>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  function fmtBytes(n) {
+    if (!isFinite(n) || n < 0) return '—';
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB';
+    return (n / 1024 / 1024).toFixed(2) + ' MB';
+  }
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) return '—';
+    const s = Math.round(sec);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return m + ':' + String(r).padStart(2, '0');
+  }
+  function baseName(name) { return String(name || '').replace(/\.[^.]+$/, ''); }
+  function downloadBlob(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 8000);
+  }
+
+  const dropZone = $('#dropZone'), fileInput = $('#fileInput');
+  const pickInfo = $('#pickInfo'), pickName = $('#pickName'), pickMeta = $('#pickMeta'), repickBtn = $('#repickBtn');
+  const srcAudio = $('#srcAudio');
+  const fmtSeg = $('#fmtSeg'), rateSel = $('#rateSel'), chSel = $('#chSel'), kbpsField = $('#kbpsField'), kbpsSel = $('#kbpsSel');
+  const convertBtn = $('#convertBtn'), clearBtn = $('#clearBtn'), statusBox = $('#statusBox');
+  const resultPanel = $('#resultPanel'), outName = $('#outName'), outMeta = $('#outMeta'), outAudio = $('#outAudio'), downloadBtn = $('#downloadBtn');
+
+  const state = { file: null, fmt: 'wav', busy: false, srcUrl: '', outUrl: '', duration: 0 };
+
+  function setStatus(text, kind) {
+    if (!text) { statusBox.hidden = true; statusBox.textContent = ''; statusBox.removeAttribute('data-kind'); return; }
+    statusBox.hidden = false;
+    statusBox.dataset.kind = kind || 'info';
+    statusBox.textContent = text;
+  }
+  function updateButtons() {
+    convertBtn.disabled = state.busy || !state.file;
+    clearBtn.disabled = state.busy || (!state.file && resultPanel.hidden);
+    fileInput.disabled = state.busy;
+  }
+  function clearResult() {
+    resultPanel.hidden = true;
+    outName.textContent = '';
+    outMeta.textContent = '';
+    outAudio.removeAttribute('src');
+    try { outAudio.load(); } catch (_) {}
+    downloadBtn.removeAttribute('href');
+    downloadBtn.removeAttribute('download');
+    if (state.outUrl) { try { URL.revokeObjectURL(state.outUrl); } catch (_) {} state.outUrl = ''; }
+  }
+
+  fmtSeg.addEventListener('click', (e) => {
+    const b = e.target.closest('.seg__btn');
+    if (!b || state.busy) return;
+    state.fmt = b.dataset.fmt;
+    $$('.seg__btn', fmtSeg).forEach((x) => x.classList.toggle('is-active', x === b));
+    kbpsField.hidden = state.fmt !== 'mp3';
+  });
+
+  const AUDIO_EXT = /\.(mp3|wav|wave|m4a|aac|ogg|oga|flac|opus|webm|weba|aiff?)$/i;
+  function isAudio(file) {
+    const t = (file.type || '').toLowerCase();
+    return t.startsWith('audio/') || AUDIO_EXT.test(file.name || '');
+  }
+
+  function handleFile(file) {
+    if (state.busy || !file) return;
+    if (!isAudio(file)) { setStatus('这不是音频文件：请选择 MP3 / WAV / M4A / OGG 等音频', 'err'); return; }
+    if (state.srcUrl) { try { URL.revokeObjectURL(state.srcUrl); } catch (_) {} }
+    state.file = file;
+    state.duration = 0;
+    state.srcUrl = URL.createObjectURL(file);
+    srcAudio.src = state.srcUrl;
+    pickInfo.hidden = false;
+    pickName.textContent = file.name;
+    pickMeta.textContent = '原文件：' + fmtBytes(file.size) + ((file.type || '').toUpperCase() ? ' · ' + file.type : '');
+    clearResult();
+    setStatus('');
+    updateButtons();
+  }
+  srcAudio.addEventListener('loadedmetadata', () => {
+    if (!state.file) return;
+    state.duration = srcAudio.duration || 0;
+    pickMeta.textContent = '原文件：' + fmtBytes(state.file.size) + ' · 时长 ' + fmtTime(state.duration);
+  });
+  srcAudio.addEventListener('error', () => {
+    if (state.file) setStatus('浏览器无法播放这个音频文件，可能格式不受支持，转换时也可能失败', 'err');
+  });
+
+  dropZone.addEventListener('click', () => { if (!state.busy) fileInput.click(); });
+  dropZone.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && !state.busy) { e.preventDefault(); fileInput.click(); }
+  });
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files && fileInput.files[0]) handleFile(fileInput.files[0]);
+    fileInput.value = '';
+  });
+  ['dragenter', 'dragover'].forEach((ev) => dropZone.addEventListener(ev, (e) => {
+    e.preventDefault(); e.stopPropagation();
+    if (!state.busy) dropZone.classList.add('is-over');
+  }));
+  ['dragleave', 'dragend'].forEach((ev) => dropZone.addEventListener(ev, (e) => {
+    e.preventDefault(); e.stopPropagation();
+    dropZone.classList.remove('is-over');
+  }));
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    dropZone.classList.remove('is-over');
+    if (state.busy) return;
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) handleFile(f);
+  });
+  repickBtn.addEventListener('click', () => { if (!state.busy) fileInput.click(); });
+
+  function clearAll() {
+    if (state.busy) return;
+    state.file = null;
+    state.duration = 0;
+    if (state.srcUrl) { try { URL.revokeObjectURL(state.srcUrl); } catch (_) {} state.srcUrl = ''; }
+    srcAudio.removeAttribute('src');
+    try { srcAudio.load(); } catch (_) {}
+    pickInfo.hidden = true;
+    pickName.textContent = ''; pickMeta.textContent = '';
+    clearResult();
+    setStatus('');
+    updateButtons();
+  }
+  clearBtn.addEventListener('click', clearAll);
+
+  // ---------------- 解码 / 重采样 ----------------
+  function decodeAudioToRate(arrayBuffer, rate) {
+    return new Promise((resolve, reject) => {
+      let done = false;
+      const ok = (buf) => { if (!done) { done = true; resolve(buf); } };
+      const fail = (err) => { if (!done) { done = true; reject(new Error('浏览器无法解码这个音频文件（可能格式不受支持或文件已损坏）' + (err && err.message ? '：' + err.message : ''))); } };
+      const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!OAC) { fail(); return; }
+      let ctx;
+      try { ctx = new OAC(1, 1, rate); } catch (_) { fail(); return; }
+      let p;
+      try { p = ctx.decodeAudioData(arrayBuffer, ok, fail); } catch (_) { fail(); return; }
+      if (p && typeof p.then === 'function') p.then(ok, fail);
+    });
+  }
+
+  function buildChannels(buffer, chOpt) {
+    const srcCh = buffer.numberOfChannels;
+    const outCh = chOpt === 'mono' ? 1 : (chOpt === 'stereo' ? 2 : Math.min(2, srcCh));
+    const len = buffer.length;
+    if (outCh === 1) {
+      const out = new Float32Array(len);
+      if (srcCh === 1) {
+        out.set(buffer.getChannelData(0));
+      } else {
+        const a = buffer.getChannelData(0), b = buffer.getChannelData(1);
+        for (let i = 0; i < len; i++) out[i] = (a[i] + b[i]) * 0.5;
+      }
+      return [out];
+    }
+    const l = new Float32Array(buffer.getChannelData(0));
+    const r = srcCh > 1 ? new Float32Array(buffer.getChannelData(1)) : new Float32Array(l);
+    return [l, r];
+  }
+
+  // ---------------- WAV（16-bit PCM） ----------------
+  function encodeWav(channels, sampleRate) {
+    const numCh = channels.length, len = channels[0].length;
+    const blockAlign = numCh * 2;
+    const dataSize = len * blockAlign;
+    const buf = new ArrayBuffer(44 + dataSize);
+    const dv = new DataView(buf);
+    const putStr = (off, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(off + i, s.charCodeAt(i)); };
+    putStr(0, 'RIFF'); dv.setUint32(4, 36 + dataSize, true); putStr(8, 'WAVE');
+    putStr(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, numCh, true);
+    dv.setUint32(24, sampleRate, true); dv.setUint32(28, sampleRate * blockAlign, true);
+    dv.setUint16(32, blockAlign, true); dv.setUint16(34, 16, true);
+    putStr(36, 'data'); dv.setUint32(40, dataSize, true);
+    let off = 44;
+    for (let i = 0; i < len; i++) {
+      for (let c = 0; c < numCh; c++) {
+        let s = channels[c][i];
+        s = s < -1 ? -1 : (s > 1 ? 1 : s);
+        dv.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+        off += 2;
+      }
+    }
+    return new Uint8Array(buf);
+  }
+
+  // ---------------- MP3（lamejs） ----------------
+  let lamePromise = null;
+  function loadLame() {
+    if (window.lamejs && window.lamejs.Mp3Encoder) return Promise.resolve(window.lamejs);
+    if (lamePromise) return lamePromise;
+    const cdns = [
+      'https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js',
+      'https://unpkg.com/lamejs@1.2.1/lame.min.js'
+    ];
+    lamePromise = new Promise((resolve, reject) => {
+      let idx = 0;
+      const tryNext = () => {
+        if (idx >= cdns.length) { lamePromise = null; reject(new Error('MP3 编码组件加载失败，请检查网络后重试，或先把输出格式换成 WAV')); return; }
+        const src = cdns[idx++];
+        const s = document.createElement('script');
+        let settled = false;
+        const timer = setTimeout(() => {
+          if (settled) return; settled = true;
+          try { s.remove(); } catch (_) {}
+          tryNext();
+        }, 12000);
+        s.onload = () => {
+          if (settled) return; settled = true; clearTimeout(timer);
+          if (window.lamejs && window.lamejs.Mp3Encoder) resolve(window.lamejs);
+          else { try { s.remove(); } catch (_) {} tryNext(); }
+        };
+        s.onerror = () => {
+          if (settled) return; settled = true; clearTimeout(timer);
+          try { s.remove(); } catch (_) {}
+          tryNext();
+        };
+        s.src = src;
+        document.head.appendChild(s);
+      };
+      tryNext();
+    });
+    return lamePromise;
+  }
+
+  function encodeMp3(channels, sampleRate, kbps) {
+    const lame = window.lamejs;
+    if (!lame || !lame.Mp3Encoder) throw new Error('MP3 编码组件未加载');
+    const numCh = channels.length;
+    const enc = new lame.Mp3Encoder(numCh, sampleRate, kbps);
+    const len = channels[0].length;
+    const to16 = (f) => {
+      const out = new Int16Array(f.length);
+      for (let i = 0; i < f.length; i++) {
+        let s = f[i];
+        s = s < -1 ? -1 : (s > 1 ? 1 : s);
+        out[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+      }
+      return out;
+    };
+    const l16 = to16(channels[0]);
+    const r16 = numCh > 1 ? to16(channels[1]) : null;
+    const chunks = [];
+    const BLOCK = 1152 * 24;
+    for (let i = 0; i < len; i += BLOCK) {
+      const end = Math.min(len, i + BLOCK);
+      const out = numCh > 1
+        ? enc.encodeBuffer(l16.subarray(i, end), r16.subarray(i, end))
+        : enc.encodeBuffer(l16.subarray(i, end));
+      if (out && out.length > 0) chunks.push(new Uint8Array(out));
+    }
+    const tail = enc.flush();
+    if (tail && tail.length > 0) chunks.push(new Uint8Array(tail));
+    if (!chunks.length) throw new Error('MP3 编码失败（没有生成数据）');
+    return new Blob(chunks, { type: 'audio/mpeg' });
+  }
+
+  convertBtn.addEventListener('click', async () => {
+    if (state.busy || !state.file) return;
+    state.busy = true;
+    updateButtons();
+    clearResult();
+    const file = state.file;
+    const fmt = state.fmt;
+    const rate = parseInt(rateSel.value, 10) || 44100;
+    const chOpt = chSel.value;
+    const kbps = parseInt(kbpsSel.value, 10) || 192;
+    try {
+      setStatus('正在读取并解码音频…', 'busy');
+      if (fmt === 'mp3') {
+        setStatus('正在加载 MP3 编码组件（首次使用需要联网）…', 'busy');
+        await loadLame();
+      }
+      const arrayBuffer = await file.arrayBuffer();
+      const rateLabel = rate + ' Hz';
+      setStatus('正在解码并转换采样率到 ' + rateLabel + '…', 'busy');
+      const decoded = await decodeAudioToRate(arrayBuffer, rate);
+      if (!decoded || !decoded.length) throw new Error('音频内容为空');
+      setStatus('正在生成 ' + fmt.toUpperCase() + ' 文件…', 'busy');
+      await new Promise((r) => setTimeout(r, 20));
+      const channels = buildChannels(decoded, chOpt);
+      const chLabel = channels.length === 1 ? '单声道' : '双声道';
+      let blob, outFileName;
+      if (fmt === 'wav') {
+        const wav = encodeWav(channels, rate);
+        blob = new Blob([wav], { type: 'audio/wav' });
+        outFileName = baseName(file.name) + '.wav';
+      } else {
+        blob = encodeMp3(channels, rate, kbps);
+        outFileName = baseName(file.name) + '.mp3';
+      }
+      if (state.outUrl) { try { URL.revokeObjectURL(state.outUrl); } catch (_) {} }
+      state.outUrl = URL.createObjectURL(blob);
+      outName.textContent = outFileName;
+      const durSec = channels[0].length / rate;
+      outMeta.innerHTML = '<b>' + fmtBytes(blob.size) + '</b> · ' + fmt.toUpperCase() + ' · ' + rateLabel + ' · ' + chLabel + (fmt === 'mp3' ? ' · ' + kbps + ' kbps' : ' · 16-bit PCM') + ' · 时长 ' + fmtTime(durSec) + '（原文件 ' + fmtBytes(file.size) + '）';
+      outAudio.src = state.outUrl;
+      downloadBtn.href = state.outUrl;
+      downloadBtn.download = outFileName;
+      resultPanel.hidden = false;
+      setStatus('转换完成：' + outFileName + '（' + fmtBytes(blob.size) + '）', 'ok');
+    } catch (err) {
+      setStatus('转换失败：' + ((err && err.message) || '音频无法处理'), 'err');
+    } finally {
+      state.busy = false;
+      updateButtons();
+    }
+  });
+
+  updateButtons();
+})();
+</script>
+</body>
+</html>
