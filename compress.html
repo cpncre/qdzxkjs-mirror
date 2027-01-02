@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070A0E">
+<title>图片压缩 · 批量压缩 / 改尺寸 / 转格式｜钱东中学科技社</title>
+<meta name="description" content="钱东中学科技社实用工具：图片压缩。批量压缩 JPG / PNG / WebP 图片，可调整尺寸、转成 JPG / WebP / PNG，全部在本机浏览器完成，图片不会上传服务器。">
+<link rel="canonical" href="https://qdzxkjs.top/compress">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="钱东中学科技社 | Innovation &amp; Technology Club">
+<meta property="og:title" content="图片压缩 · 批量压缩 / 改尺寸 / 转格式">
+<meta property="og:description" content="批量压缩 JPG / PNG / WebP 图片，可调整尺寸、转成 JPG / WebP / PNG，在本机浏览器完成，图片不会上传服务器。">
+<meta property="og:url" content="https://qdzxkjs.top/compress">
+<meta property="og:image" content="https://qdzxkjs.top/images/share-cover.jpg?v=2">
+<meta property="og:locale" content="zh_CN">
+<link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%234CC9F0'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='900' text-anchor='middle' fill='%23062330'%3E🖼️%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#070A0E;
+    --text:#F2F6F4;
+    --muted:#8C9AA5;
+    --muted-2:#7A8894;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.15);
+    --lime:#D5FF43;
+    --cyan:#58E1DC;
+    --accent:#4CC9F0;
+    --accent-rgb:76,201,240;
+    --red:#FF6147;
+    --card-radius:26px;
+    --font-display:"Bahnschrift","DIN Alternate","Avenir Next Condensed","Segoe UI",system-ui,sans-serif;
+    --font-body:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+    --font-mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  [hidden]{display:none !important;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;min-width:320px;min-height:100vh;min-height:100dvh;
+    background:
+      radial-gradient(1100px 620px at 6% -10%, rgba(76,201,240,.14), transparent 62%),
+      radial-gradient(900px 560px at 100% 0%, rgba(88,225,220,.08), transparent 58%),
+      radial-gradient(900px 640px at 55% 112%, rgba(183,155,255,.06), transparent 62%),
+      var(--bg);
+    color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#062330;}
+  button,input,textarea,select{font-family:inherit;}
+  button,input,textarea,select{-webkit-tap-highlight-color:transparent;}
+  button{touch-action:manipulation;}
+  button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .bg-grid{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.032) 1px, transparent 1px);
+    background-size:54px 54px;
+    -webkit-mask-image:radial-gradient(ellipse 92% 72% at 42% 26%, #000 12%, transparent 78%);
+    mask-image:radial-gradient(ellipse 92% 72% at 42% 26%, #000 12%, transparent 78%);
+  }
+  .app{position:relative;z-index:1;width:min(100%, 980px);margin:0 auto;padding:22px 24px 30px;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;}
+  .brand{display:flex;align-items:center;gap:13px;min-width:0;}
+  .brand__mark{
+    flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#062330;font-size:24px;
+    background:linear-gradient(160deg,#A9EEFF 0%,#4CC9F0 52%,#1E9BC9 100%);
+    box-shadow:0 10px 28px rgba(76,201,240,.26), inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(0,0,0,.14);
+  }
+  .brand__copy{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .brand__eyebrow{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.19em;color:var(--muted-2);white-space:nowrap;}
+  .brand h1{margin:0;font-size:21px;font-weight:800;line-height:1.15;letter-spacing:.01em;color:var(--text);white-space:nowrap;}
+  .topbar__right{display:flex;align-items:center;gap:9px;flex:none;}
+  .icon-btn{
+    height:42px;padding:0 13px;border-radius:13px;border:1px solid var(--line);
+    background:rgba(255,255,255,.035);color:#DCE5EB;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;
+    transition:background .2s ease,border-color .2s ease,color .2s ease,transform .1s ease;
+  }
+  .icon-btn:hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.2);color:#fff;}
+  .icon-btn svg{width:18px;height:18px;}
+  .icon-btn__icon{display:grid;place-items:center;}
+
+  .panel{
+    position:relative;border-radius:var(--card-radius);border:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(20,28,36,.92) 0%, rgba(12,17,23,.95) 100%);
+    box-shadow:0 24px 60px rgba(0,0,0,.35);padding:22px;
+  }
+  .panel + .panel{margin-top:16px;}
+
+  .dropzone{
+    position:relative;border:1.5px dashed rgba(255,255,255,.18);border-radius:18px;
+    background:rgba(255,255,255,.025);padding:26px 18px;text-align:center;cursor:pointer;
+    transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
+  }
+  .dropzone:hover{border-color:rgba(var(--accent-rgb),.55);background:rgba(var(--accent-rgb),.05);}
+  .dropzone.is-over{border-color:var(--accent);background:rgba(var(--accent-rgb),.1);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.12);}
+  .dropzone__ico{font-size:32px;line-height:1;margin-bottom:8px;}
+  .dropzone__title{font-size:15.5px;font-weight:800;color:#EAF6FB;}
+  .dropzone__sub{margin-top:5px;font-size:12.5px;color:var(--muted);}
+
+  .pickinfo{
+    margin-top:12px;padding:10px 13px;border-radius:13px;font-size:13px;line-height:1.6;
+    border:1px solid rgba(var(--accent-rgb),.3);background:rgba(var(--accent-rgb),.07);color:#D9F4FD;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  }
+  .pickinfo b{font-family:var(--font-mono);color:#A9EEFF;}
+  .linkbtn{
+    background:none;border:0;padding:4px 6px;color:var(--muted);font-size:12.5px;font-weight:600;
+    cursor:pointer;border-radius:8px;transition:color .2s ease,background .2s ease;white-space:nowrap;
+  }
+  .linkbtn:hover{color:#A9EEFF;background:rgba(var(--accent-rgb),.08);}
+
+  .settings{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-top:16px;}
+  .numfield{display:flex;flex-direction:column;gap:6px;min-width:0;}
+  .numfield__label{font-size:12.5px;font-weight:600;color:var(--muted);}
+  .range-field{display:flex;flex-direction:column;gap:6px;min-width:200px;flex:1;max-width:320px;}
+  .range-row{display:flex;align-items:center;gap:10px;height:44px;}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;flex:1;height:6px;border-radius:999px;outline:none;
+    background:linear-gradient(90deg, var(--accent) var(--pct,80%), rgba(255,255,255,.14) var(--pct,80%));
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;
+    background:#EAF9FF;border:3px solid var(--accent);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);
+  }
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#EAF9FF;border:3px solid var(--accent);cursor:pointer;}
+  .rangeval{flex:none;width:46px;text-align:center;font-family:var(--font-mono);font-size:14px;font-weight:800;color:#A9EEFF;}
+
+  select{
+    height:44px;padding:0 34px 0 12px;border-radius:13px;border:1px solid var(--line-strong);
+    background:rgba(255,255,255,.035);color:#EAF6FB;font-size:13.5px;font-weight:600;cursor:pointer;
+    appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239FB0BC' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center;background-size:16px;
+  }
+  select:focus{outline:none;border-color:rgba(var(--accent-rgb),.55);}
+  select option{background:#111922;color:#EAF6FB;}
+
+  .seg{display:inline-flex;padding:4px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);gap:4px;}
+  .seg__btn{
+    height:38px;padding:0 13px;border-radius:10px;border:0;background:transparent;color:#9FB0BC;
+    font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s ease,color .2s ease;
+  }
+  .seg__btn:hover{color:#fff;}
+  .seg__btn.is-active{background:rgba(var(--accent-rgb),.16);color:#A9EEFF;box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.34);}
+
+  .actions{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap;}
+  .btn-go{
+    flex:1;min-width:180px;height:52px;border:0;border-radius:16px;cursor:pointer;
+    font-size:16.5px;font-weight:800;letter-spacing:.02em;color:#04222D;
+    background:linear-gradient(180deg,#C4F2FF 0%,#7FDDF8 58%,#4CC9F0 100%);
+    box-shadow:0 12px 30px rgba(76,201,240,.2), inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(0,0,0,.12);
+    transition:filter .2s ease,transform .12s ease,opacity .2s ease;
+  }
+  .btn-go:hover:not(:disabled){filter:brightness(1.04);}
+  .btn-go:active:not(:disabled){transform:translateY(2px);}
+  .btn-go:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(.35);box-shadow:none;}
+  .btn-ghost{
+    height:52px;padding:0 18px;border-radius:16px;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);
+    color:#DCE5EB;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+    transition:background .2s ease,border-color .2s ease,opacity .2s ease,color .2s ease;
+  }
+  .btn-ghost:hover:not(:disabled){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24);color:#fff;}
+  .btn-ghost:active:not(:disabled){transform:translateY(1px);}
+  .btn-ghost:disabled{opacity:.35;cursor:not-allowed;}
+  .btn-ghost--sm{height:40px;padding:0 14px;border-radius:12px;font-size:13px;}
+
+  .status{
+    margin-top:14px;padding:11px 14px;border-radius:14px;font-size:13px;line-height:1.6;
+    border:1px solid var(--line);background:rgba(255,255,255,.035);color:#C9D5DE;
+    display:flex;align-items:center;gap:9px;
+  }
+  .status::before{content:"";width:8px;height:8px;border-radius:50%;flex:none;background:var(--cyan);box-shadow:0 0 0 4px rgba(88,225,220,.15);}
+  .status[data-kind="busy"]::before{background:var(--accent);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.15);animation:pulse 1.1s ease-in-out infinite;}
+  .status[data-kind="ok"]{border-color:rgba(213,255,67,.35);background:rgba(213,255,67,.06);color:#E7FBC0;}
+  .status[data-kind="ok"]::before{background:var(--lime);box-shadow:0 0 0 4px rgba(213,255,67,.15);}
+  .status[data-kind="err"]{border-color:rgba(255,97,71,.4);background:rgba(255,97,71,.08);color:#FFC7BC;}
+  .status[data-kind="err"]::before{background:var(--red);box-shadow:0 0 0 4px rgba(255,97,71,.15);}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+
+  .result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+  .summary{font-size:13.5px;color:var(--muted);font-weight:600;line-height:1.6;}
+  .summary strong{color:#A9EEFF;font-family:var(--font-mono);}
+  .results{display:flex;flex-direction:column;gap:9px;}
+  .res-item{
+    display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:15px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);
+  }
+  .res-thumb{width:54px;height:54px;border-radius:11px;object-fit:cover;flex:none;background:rgba(255,255,255,.06);border:1px solid var(--line);}
+  .res-info{flex:1;min-width:0;}
+  .res-name{font-size:13.5px;font-weight:700;color:#EAF6FB;word-break:break-all;line-height:1.4;}
+  .res-meta{margin-top:2px;font-size:12px;color:var(--muted);line-height:1.55;word-break:break-word;}
+  .res-meta b{color:#D5FF43;font-family:var(--font-mono);}
+  .res-meta i{color:#8C9AA5;font-style:normal;}
+  .res-dl{
+    flex:none;height:38px;padding:0 13px;border-radius:11px;border:1px solid rgba(var(--accent-rgb),.38);
+    background:rgba(var(--accent-rgb),.12);color:#BDF0FF;font-size:12.5px;font-weight:700;text-decoration:none;
+    display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:background .2s ease,color .2s ease;
+  }
+  .res-dl:hover{background:rgba(var(--accent-rgb),.22);color:#fff;}
+
+  .note{margin:16px 0 0;font-size:12px;line-height:1.75;color:var(--muted);}
+  .tips{margin:16px 0 0;font-size:12px;line-height:1.7;color:var(--muted-2);text-align:center;}
+
+  @media (max-width: 760px){
+    .app{padding:16px 14px 24px;}
+    .topbar{margin-bottom:14px;gap:10px;}
+    .brand{gap:10px;}
+    .brand__mark{width:38px;height:38px;border-radius:12px;font-size:20px;}
+    .brand__eyebrow{font-size:8px;letter-spacing:.13em;}
+    .brand h1{font-size:17px;}
+    .icon-btn{height:38px;padding:0 11px;border-radius:11px;}
+    .icon-btn__label{display:none;}
+    .panel{padding:16px 14px;border-radius:22px;}
+    .dropzone{padding:22px 12px;}
+    .settings{gap:14px;}
+    .range-field{flex:1 1 100%;max-width:none;width:100%;min-width:0;}
+    .settings .numfield{flex:1 1 100%;min-width:0;width:100%;}
+    .settings .numfield select{width:100%;min-width:0;}
+    .seg{width:100%;}
+    .seg__btn{flex:1;padding:0 6px;font-size:12.5px;}
+    .actions{gap:8px;}
+    .btn-go{min-width:100%;height:50px;font-size:16px;}
+    .btn-ghost{flex:1;min-width:calc(50% - 4px);height:46px;padding:0 10px;font-size:13.5px;}
+    .res-item{flex-wrap:wrap;gap:10px;}
+    .res-dl{flex:1;min-width:100%;height:40px;}
+  }
+  @media (max-width: 380px){
+    .brand h1{font-size:15.5px;}
+    .brand__mark{width:34px;height:34px;font-size:18px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand__mark" aria-hidden="true">🖼️</div>
+      <div class="brand__copy">
+        <span class="brand__eyebrow">IMAGE COMPRESSOR</span>
+        <h1>图片压缩</h1>
+      </div>
+    </div>
+    <div class="topbar__right">
+      <a class="icon-btn" id="backToolsBtn" href="/tools" title="返回实用工具" aria-label="返回实用工具">
+        <span class="icon-btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+        </span>
+        <span class="icon-btn__label">返回工具</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-label="图片压缩设置">
+      <div class="dropzone" id="dropZone" role="button" tabindex="0" aria-label="选择或拖入图片">
+        <div class="dropzone__ico" aria-hidden="true">🖼️</div>
+        <div class="dropzone__title">点击选择图片，或把图片拖到这里</div>
+        <div class="dropzone__sub">支持 JPG / PNG / WebP 等常见图片，可一次选择多张，全部在本机处理</div>
+        <input id="fileInput" type="file" accept="image/*" multiple hidden>
+      </div>
+
+      <div class="pickinfo" id="pickInfo" hidden>
+        <span id="pickText">已选择 0 张图片</span>
+        <button class="linkbtn" id="clearPickBtn" type="button">重新选择</button>
+      </div>
+
+      <div class="settings">
+        <div class="range-field">
+          <label class="numfield__label" for="quality">压缩质量（JPG / WebP 有效，越小体积越小）</label>
+          <div class="range-row">
+            <input type="range" id="quality" min="10" max="100" step="5" value="80" aria-label="压缩质量">
+            <output class="rangeval" id="qualityVal" for="quality">80</output>
+          </div>
+        </div>
+        <div class="numfield">
+          <label class="numfield__label" for="maxEdge">最长边尺寸</label>
+          <select id="maxEdge">
+            <option value="0" selected>保持原尺寸</option>
+            <option value="2560">不超过 2560 px</option>
+            <option value="1920">不超过 1920 px</option>
+            <option value="1280">不超过 1280 px</option>
+            <option value="800">不超过 800 px</option>
+            <option value="640">不超过 640 px</option>
+          </select>
+        </div>
+        <div class="numfield">
+          <span class="numfield__label">输出格式</span>
+          <div class="seg" id="fmtSeg" role="group" aria-label="输出格式">
+            <button class="seg__btn is-active" type="button" data-fmt="keep">保持原格式</button>
+            <button class="seg__btn" type="button" data-fmt="jpeg">JPG</button>
+            <button class="seg__btn" type="button" data-fmt="webp">WebP</button>
+            <button class="seg__btn" type="button" data-fmt="png">PNG</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-go" id="compressBtn" type="button" disabled>开始压缩</button>
+        <button class="btn-ghost" id="clearBtn" type="button" disabled>清空</button>
+      </div>
+
+      <div class="status" id="statusBox" hidden role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="resultPanel" hidden aria-label="压缩结果">
+      <div class="result-head">
+        <div class="summary" id="summary"></div>
+        <button class="btn-ghost btn-ghost--sm" id="zipBtn" type="button">打包下载 ZIP</button>
+      </div>
+      <div class="results" id="resultList"></div>
+    </section>
+
+    <p class="note">说明：PNG 属于无损格式，压缩质量对它不起作用；如果 PNG 图片想明显变小，可以把「输出格式」改成 WebP 或 JPG（JPG 不支持透明背景，会填成白色；WebP 保留透明）。GIF 动图只会保留第一帧并转成静态图片。</p>
+    <p class="tips">📌 所有压缩都在本机浏览器里完成，图片不会上传到任何服务器。</p>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  function fmtBytes(n) {
+    if (!isFinite(n) || n < 0) return '—';
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB';
+    return (n / 1024 / 1024).toFixed(2) + ' MB';
+  }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function stamp() {
+    const d = new Date();
+    return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '_' + pad2(d.getHours()) + pad2(d.getMinutes());
+  }
+  function downloadBlob(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 8000);
+  }
+  function baseName(name) { return String(name || '').replace(/\.[^.]+$/, ''); }
+
+  // ---------------- ZIP（仅存储不压缩） ----------------
+  const UTF8 = new TextEncoder();
+  const CRC_TABLE = (function () {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(u8) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zipStore(files) {
+    const parts = [], central = [];
+    let offset = 0;
+    const now = new Date();
+    const dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | Math.floor(now.getSeconds() / 2)) & 0xFFFF;
+    const dosDate = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+    for (const f of files) {
+      const nameB = UTF8.encode(f.name);
+      const data = f.data;
+      const crc = crc32(data);
+      const lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true);
+      lh.setUint16(4, 20, true);
+      lh.setUint16(6, 0x0800, true);
+      lh.setUint16(8, 0, true);
+      lh.setUint16(10, dosTime, true);
+      lh.setUint16(12, dosDate, true);
+      lh.setUint32(14, crc, true);
+      lh.setUint32(18, data.length, true);
+      lh.setUint32(22, data.length, true);
+      lh.setUint16(26, nameB.length, true);
+      lh.setUint16(28, 0, true);
+      parts.push(new Uint8Array(lh.buffer), nameB, data);
+
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true);
+      ch.setUint16(4, 20, true);
+      ch.setUint16(6, 20, true);
+      ch.setUint16(8, 0x0800, true);
+      ch.setUint16(10, 0, true);
+      ch.setUint16(12, dosTime, true);
+      ch.setUint16(14, dosDate, true);
+      ch.setUint32(16, crc, true);
+      ch.setUint32(20, data.length, true);
+      ch.setUint32(24, data.length, true);
+      ch.setUint16(28, nameB.length, true);
+      ch.setUint32(42, offset, true);
+      central.push(new Uint8Array(ch.buffer), nameB);
+      offset += 30 + nameB.length + data.length;
+    }
+    const cdSize = central.reduce((s, a) => s + a.length, 0);
+    const eocd = new DataView(new ArrayBuffer(22));
+    eocd.setUint32(0, 0x06054b50, true);
+    eocd.setUint16(8, files.length, true);
+    eocd.setUint16(10, files.length, true);
+    eocd.setUint32(12, cdSize, true);
+    eocd.setUint32(16, offset, true);
+    return new Blob([].concat(parts, central, [new Uint8Array(eocd.buffer)]), { type: 'application/zip' });
+  }
+
+  // ---------------- 元素 ----------------
+  const dropZone = $('#dropZone'), fileInput = $('#fileInput');
+  const pickInfo = $('#pickInfo'), pickText = $('#pickText'), clearPickBtn = $('#clearPickBtn');
+  const quality = $('#quality'), qualityVal = $('#qualityVal'), maxEdgeSel = $('#maxEdge');
+  const fmtSeg = $('#fmtSeg');
+  const compressBtn = $('#compressBtn'), clearBtn = $('#clearBtn'), statusBox = $('#statusBox');
+  const resultPanel = $('#resultPanel'), summary = $('#summary'), resultList = $('#resultList'), zipBtn = $('#zipBtn');
+
+  const state = { files: [], fmt: 'keep', results: [], busy: false };
+
+  function setStatus(text, kind) {
+    if (!text) { statusBox.hidden = true; statusBox.textContent = ''; statusBox.removeAttribute('data-kind'); return; }
+    statusBox.hidden = false;
+    statusBox.dataset.kind = kind || 'info';
+    statusBox.textContent = text;
+  }
+  function syncRange() {
+    const v = parseInt(quality.value, 10);
+    qualityVal.textContent = String(v);
+    quality.style.setProperty('--pct', ((v - 10) / 90 * 100).toFixed(1) + '%');
+  }
+  quality.addEventListener('input', syncRange);
+  syncRange();
+
+  fmtSeg.addEventListener('click', (e) => {
+    const b = e.target.closest('.seg__btn');
+    if (!b || state.busy) return;
+    state.fmt = b.dataset.fmt;
+    $$('.seg__btn', fmtSeg).forEach((x) => x.classList.toggle('is-active', x === b));
+  });
+
+  function updateButtons() {
+    const hasFiles = state.files.length > 0;
+    compressBtn.disabled = state.busy || !hasFiles;
+    clearBtn.disabled = state.busy || (!hasFiles && !state.results.length);
+    fileInput.disabled = state.busy;
+    quality.disabled = state.busy;
+    maxEdgeSel.disabled = state.busy;
+  }
+  function renderPick() {
+    if (!state.files.length) { pickInfo.hidden = true; return; }
+    pickInfo.hidden = false;
+    const total = state.files.reduce((s, f) => s + f.size, 0);
+    pickText.innerHTML = '已选择 <b>' + state.files.length + '</b> 张图片，共 <b>' + fmtBytes(total) + '</b>';
+  }
+
+  const IMG_EXT = /\.(jpe?g|png|webp|gif|bmp|avif)$/i;
+  function isSupportedImage(file) {
+    const t = (file.type || '').toLowerCase();
+    if (t === 'image/svg+xml') return false;
+    return t.startsWith('image/') || IMG_EXT.test(file.name || '');
+  }
+
+  function handleFiles(list) {
+    if (state.busy) return;
+    const arr = Array.from(list || []);
+    if (!arr.length) return;
+    const ok = arr.filter(isSupportedImage);
+    const skipped = arr.length - ok.length;
+    if (!ok.length) { setStatus('没有可处理的图片：请选择 JPG / PNG / WebP 等图片（暂不支持 SVG）', 'err'); return; }
+    state.files = ok;
+    state.results.forEach((r) => { try { URL.revokeObjectURL(r.url); } catch (_) {} });
+    state.results = [];
+    resultPanel.hidden = true;
+    resultList.innerHTML = '';
+    renderPick();
+    updateButtons();
+    setStatus(skipped ? ('已选择 ' + ok.length + ' 张图片，已跳过 ' + skipped + ' 个不支持的文件') : '', 'info');
+  }
+
+  dropZone.addEventListener('click', () => { if (!state.busy) fileInput.click(); });
+  dropZone.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && !state.busy) { e.preventDefault(); fileInput.click(); }
+  });
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files && fileInput.files.length) handleFiles(fileInput.files);
+    fileInput.value = '';
+  });
+  ['dragenter', 'dragover'].forEach((ev) => dropZone.addEventListener(ev, (e) => {
+    e.preventDefault(); e.stopPropagation();
+    if (!state.busy) dropZone.classList.add('is-over');
+  }));
+  ['dragleave', 'dragend'].forEach((ev) => dropZone.addEventListener(ev, (e) => {
+    e.preventDefault(); e.stopPropagation();
+    dropZone.classList.remove('is-over');
+  }));
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    dropZone.classList.remove('is-over');
+    if (state.busy) return;
+    handleFiles(e.dataTransfer && e.dataTransfer.files);
+  });
+
+  clearPickBtn.addEventListener('click', (e) => { e.stopPropagation(); if (!state.busy) fileInput.click(); });
+
+  function clearAll() {
+    if (state.busy) return;
+    state.files = [];
+    state.results.forEach((r) => { try { URL.revokeObjectURL(r.url); } catch (_) {} });
+    state.results = [];
+    renderPick();
+    resultPanel.hidden = true;
+    resultList.innerHTML = '';
+    summary.innerHTML = '';
+    setStatus('');
+    updateButtons();
+  }
+  clearBtn.addEventListener('click', clearAll);
+
+  // ---------------- 解码与压缩 ----------------
+  async function decodeImage(file) {
+    if (typeof createImageBitmap === 'function') {
+      try {
+        const bmp = await createImageBitmap(file);
+        if (bmp && bmp.width && bmp.height) return { src: bmp, w: bmp.width, h: bmp.height, close: () => { try { bmp.close(); } catch (_) {} } };
+      } catch (_) { /* 继续走 Image 方案 */ }
+    }
+    return await new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        if (!img.naturalWidth || !img.naturalHeight) { reject(new Error('无法读取图片尺寸')); return; }
+        resolve({ src: img, w: img.naturalWidth, h: img.naturalHeight, close: () => {} });
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('无法解码这张图片')); };
+      img.src = url;
+    });
+  }
+
+  function pickOutput(file, fmt) {
+    const name = (file.name || '').toLowerCase();
+    const type = (file.type || '').toLowerCase();
+    if (fmt === 'jpeg') return { type: 'image/jpeg', ext: 'jpg', label: 'JPG' };
+    if (fmt === 'png') return { type: 'image/png', ext: 'png', label: 'PNG' };
+    if (fmt === 'webp') return { type: 'image/webp', ext: 'webp', label: 'WebP' };
+    if (type === 'image/png' || /\.png$/.test(name)) return { type: 'image/png', ext: 'png', label: 'PNG' };
+    if (type === 'image/webp' || /\.webp$/.test(name)) return { type: 'image/webp', ext: 'webp', label: 'WebP' };
+    return { type: 'image/jpeg', ext: 'jpg', label: 'JPG' };
+  }
+
+  function canvasToBlob(canvas, type, q) {
+    return new Promise((resolve, reject) => {
+      try {
+        canvas.toBlob((b) => { if (b) resolve(b); else reject(new Error('浏览器无法导出这个格式')); }, type, q);
+      } catch (err) { reject(err); }
+    });
+  }
+
+  async function compressOne(file) {
+    const img = await decodeImage(file);
+    try {
+      const maxEdge = parseInt(maxEdgeSel.value, 10) || 0;
+      const longest = Math.max(img.w, img.h);
+      const scale = (maxEdge && longest > maxEdge) ? (maxEdge / longest) : 1;
+      const ow = Math.max(1, Math.round(img.w * scale));
+      const oh = Math.max(1, Math.round(img.h * scale));
+      const out = pickOutput(file, state.fmt);
+      const canvas = document.createElement('canvas');
+      canvas.width = ow; canvas.height = oh;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+      if (out.type === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, ow, oh); }
+      ctx.drawImage(img.src, 0, 0, ow, oh);
+      const q = Math.min(1, Math.max(0.01, (parseInt(quality.value, 10) || 80) / 100));
+      let blob = await canvasToBlob(canvas, out.type, out.type === 'image/png' ? undefined : q);
+      let finalOut = out;
+      // 某些浏览器不支持 WebP 编码时 toBlob 会回退成 PNG
+      if (out.type === 'image/webp' && blob.type && blob.type !== 'image/webp') {
+        finalOut = { type: blob.type || 'image/png', ext: (blob.type === 'image/png' ? 'png' : 'jpg'), label: (blob.type === 'image/png' ? 'PNG' : 'JPG') };
+      }
+      canvas.width = 0; canvas.height = 0;
+      const outName = baseName(file.name) + '_压缩.' + finalOut.ext;
+      return {
+        srcName: file.name,
+        outName,
+        blob,
+        buf: null,
+        origSize: file.size,
+        newSize: blob.size,
+        origW: img.w, origH: img.h,
+        outW: ow, outH: oh,
+        label: finalOut.label,
+        type: finalOut.type
+      };
+    } finally {
+      if (img && typeof img.close === 'function') img.close();
+    }
+  }
+
+  function renderResults() {
+    if (!state.results.length) { resultPanel.hidden = true; return; }
+    resultPanel.hidden = false;
+    const origTotal = state.results.reduce((s, r) => s + r.origSize, 0);
+    const newTotal = state.results.reduce((s, r) => s + r.newSize, 0);
+    const save = origTotal > 0 ? (1 - newTotal / origTotal) * 100 : 0;
+    const saveText = save >= 0 ? ('节省 <strong>' + save.toFixed(1) + '%</strong>') : ('体积增加 <strong>' + Math.abs(save).toFixed(1) + '%</strong>');
+    summary.innerHTML = '共 <strong>' + state.results.length + '</strong> 张 · <strong>' + fmtBytes(origTotal) + '</strong> → <strong>' + fmtBytes(newTotal) + '</strong> · ' + saveText;
+
+    resultList.innerHTML = '';
+    state.results.forEach((r) => {
+      r.url = URL.createObjectURL(r.blob);
+      const item = document.createElement('article');
+      item.className = 'res-item';
+      const img = document.createElement('img');
+      img.className = 'res-thumb'; img.src = r.url; img.alt = ''; img.loading = 'lazy';
+      const info = document.createElement('div');
+      info.className = 'res-info';
+      const nm = document.createElement('div');
+      nm.className = 'res-name'; nm.textContent = r.outName;
+      const meta = document.createElement('div');
+      meta.className = 'res-meta';
+      const diff = r.origSize > 0 ? (1 - r.newSize / r.origSize) * 100 : 0;
+      const diffTxt = diff >= 0 ? ('<b>- ' + diff.toFixed(1) + '%</b>') : ('<i>+' + Math.abs(diff).toFixed(1) + '%</i>');
+      meta.innerHTML = r.outW + '×' + r.outH + ' · ' + r.label + ' · ' + fmtBytes(r.origSize) + ' → ' + fmtBytes(r.newSize) + ' · ' + diffTxt;
+      info.appendChild(nm); info.appendChild(meta);
+      const dl = document.createElement('a');
+      dl.className = 'res-dl';
+      dl.href = r.url; dl.download = r.outName; dl.textContent = '下载';
+      item.appendChild(img); item.appendChild(info); item.appendChild(dl);
+      resultList.appendChild(item);
+    });
+    zipBtn.hidden = state.results.length < 2;
+    zipBtn.disabled = state.results.length < 2;
+  }
+
+  compressBtn.addEventListener('click', async () => {
+    if (state.busy || !state.files.length) return;
+    state.busy = true;
+    state.results.forEach((r) => { try { URL.revokeObjectURL(r.url); } catch (_) {} });
+    state.results = [];
+    updateButtons();
+    setStatus('正在处理第 1 / ' + state.files.length + ' 张图片…', 'busy');
+    const failed = [];
+    const done = [];
+    try {
+      for (let i = 0; i < state.files.length; i++) {
+        const f = state.files[i];
+        setStatus('正在处理第 ' + (i + 1) + ' / ' + state.files.length + ' 张：' + f.name, 'busy');
+        try {
+          const r = await compressOne(f);
+          const buf = new Uint8Array(await r.blob.arrayBuffer());
+          r.buf = buf;
+          done.push(r);
+        } catch (err) {
+          failed.push(f.name + '：' + ((err && err.message) || '处理失败'));
+        }
+        await new Promise((res) => setTimeout(res, 0));
+      }
+      state.results = done;
+      if (done.length) {
+        renderResults();
+        const failedTxt = failed.length ? ('，' + failed.length + ' 张失败：' + failed.slice(0, 2).join('；')) : '';
+        setStatus('已完成 ' + done.length + ' 张图片的压缩' + failedTxt, failed.length ? 'err' : 'ok');
+      } else {
+        resultPanel.hidden = true;
+        setStatus('压缩失败：' + (failed[0] || '没有可处理的图片'), 'err');
+      }
+    } finally {
+      state.busy = false;
+      updateButtons();
+    }
+  });
+
+  zipBtn.addEventListener('click', () => {
+    if (!state.results.length) return;
+    const used = new Set();
+    const files = state.results.map((r) => {
+      let nm = r.outName;
+      let k = 2;
+      while (used.has(nm)) { nm = baseName(r.outName) + '(' + k + ').' + r.outName.split('.').pop(); k++; }
+      used.add(nm);
+      return { name: nm, data: r.buf };
+    });
+    downloadBlob(zipStore(files), '图片压缩结果_' + state.results.length + '张_' + stamp() + '.zip');
+    setStatus('已打包 ' + files.length + ' 张图片为 ZIP', 'ok');
+  });
+
+  updateButtons();
+})();
+</script>
+</body>
+</html>

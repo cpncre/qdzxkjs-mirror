@@ -5038,6 +5038,18 @@ a.tool-card:focus-visible {
   --tool-accent: #b79bff;
   --tool-glow: rgba(139, 92, 246, 0.2);
 }
+.tool-card--random {
+  --tool-accent: #ffb224;
+  --tool-glow: rgba(255, 178, 36, 0.2);
+}
+.tool-card--compress {
+  --tool-accent: #4cc9f0;
+  --tool-glow: rgba(76, 201, 240, 0.2);
+}
+.tool-card--audio {
+  --tool-accent: #ff7ab6;
+  --tool-glow: rgba(255, 122, 182, 0.2);
+}
 .tool-card-icon {
   width: 56px;
   height: 56px;

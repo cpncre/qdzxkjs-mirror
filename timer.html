@@ -2278,6 +2278,56 @@
     .team-result__roster{font-size:10px;}
   }
 
+  /* ---------- 参赛名单（导入 / 模板） ---------- */
+  .rosterbar{
+    padding:11px 16px;
+    margin-bottom:18px;
+    border-radius:20px;
+    background:linear-gradient(180deg, rgba(20,28,36,.9) 0%, rgba(12,17,23,.93) 100%);
+    box-shadow:0 18px 44px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.045);
+  }
+  .rosterbar__head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;}
+  .rosterbar__title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;}
+  .rosterbar__meta{font-size:12.5px;color:var(--muted);min-width:0;}
+  .rosterbar__actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .rosterbar__chips{
+    display:flex;gap:6px;flex-wrap:nowrap;
+    overflow-x:auto;overscroll-behavior-x:contain;
+    padding:10px 2px 3px;margin-top:2px;
+    scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent;
+  }
+  .rosterbar__chips::-webkit-scrollbar{height:6px;}
+  .rosterbar__chips::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:3px;}
+  .rosterbar__chips::-webkit-scrollbar-track{background:transparent;}
+  .rchip{
+    flex:none;display:inline-flex;align-items:center;gap:6px;
+    height:32px;padding:0 10px 0 6px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.035);
+    color:#DCE5EB;
+    font-family:var(--font-body);font-size:12.5px;font-weight:600;
+    white-space:nowrap;cursor:pointer;
+    transition:background .2s ease,border-color .2s ease,color .2s ease,transform .1s ease;
+  }
+  .rchip__idx{
+    width:20px;height:20px;border-radius:7px;flex:none;
+    display:grid;place-items:center;
+    background:rgba(255,255,255,.07);color:var(--muted);
+    font-size:10.5px;font-weight:800;
+  }
+  .rchip__score{font-size:11px;font-weight:700;color:var(--muted);}
+  .rchip.is-done{color:var(--muted);}
+  .rchip.is-done .rchip__idx{background:rgba(213,255,67,.16);color:var(--lime);}
+  .rchip.is-current{border-color:rgba(213,255,67,.5);background:rgba(213,255,67,.1);color:#FBFFF2;}
+  .rchip.is-current .rchip__idx{background:var(--lime);color:var(--lime-ink);}
+  .rchip.is-current .rchip__score{color:var(--lime);}
+  @media (hover:hover){.rchip:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.08);color:#fff;}}
+  .rchip:active{transform:translateY(1px);}
+  @media (max-width:640px){
+    .rosterbar{padding:10px 12px;}
+    .rosterbar__meta{width:100%;}
+  }
 </style>
 </head>
 <body>
@@ -2362,6 +2412,23 @@
     </span>
   </section>
 
+  <!-- 参赛名单（单人模式） -->
+  <section class="rosterbar card" id="rosterBar" aria-label="参赛名单">
+    <div class="rosterbar__head">
+      <div class="rosterbar__title">
+        <span class="eyebrow">ROSTER / 参赛名单</span>
+        <span class="rosterbar__meta" id="rosterMeta">未导入名单 · 可下载模板填写后导入（Excel .xlsx 或 .csv）</span>
+      </div>
+      <div class="rosterbar__actions">
+        <button class="mini-btn" id="rosterTemplateBtn" type="button" title="下载空白名单模板（Excel .xlsx），填好姓名后再导入">下载名单模板</button>
+        <button class="mini-btn" id="rosterImportBtn" type="button" title="导入名单（Excel .xlsx 或 .csv）">导入名单</button>
+        <button class="mini-btn" id="rosterClearBtn" type="button" title="清空已导入的名单（不影响成绩榜）" hidden>清空名单</button>
+        <input id="rosterFileInput" type="file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden>
+      </div>
+    </div>
+    <div class="rosterbar__chips" id="rosterChips" role="group" aria-label="名单顺序，点击姓名可填入本轮选手" hidden></div>
+  </section>
+
   <main class="layout">
     <section class="stage card" id="stage" data-state="idle" data-urgency="none" aria-label="计时与计数">
       <div class="stage__head">
@@ -2396,7 +2463,7 @@
             </div>
           </div>
 
-          <button class="btn-start" id="startBtn" type="button" title="开始计时 (Space)">
+          <button class="btn-start" id="startBtn" type="button" title="开始计时 (Space / 播放暂停键)">
             <span class="btn-start__icon" id="startIcon" aria-hidden="true"></span>
             <span id="startLabel">开始计时</span>
             <kbd class="key-hint">Space</kbd>
@@ -2495,7 +2562,7 @@
 
       <div class="tm-controls">
         <div class="tm-controls__main">
-          <button class="btn-start tm-start" id="tmStartBtn" type="button" title="开始比赛 (Space)" aria-label="开始比赛（空格键）">
+          <button class="btn-start tm-start" id="tmStartBtn" type="button" title="开始比赛 (Space / 播放暂停键)" aria-label="开始比赛（空格键或翻页笔播放/暂停键）">
             <span class="btn-start__icon" id="tmStartIcon" aria-hidden="true"></span>
             <span id="tmStartLabel">开始比赛</span>
           </button>
@@ -2585,17 +2652,19 @@
 
   <footer class="footer">
     <div class="footer__shortcuts" id="footerShortcuts">
-      <span><kbd class="key-hint">Space</kbd> 开始 / 暂停</span>
-      <span><kbd class="key-hint">Enter</kbd> <span>或</span> <kbd class="key-hint">↑</kbd> 计数</span>
-      <span><kbd class="key-hint">Z</kbd> 撤销</span>
+      <span><kbd class="key-hint">Space</kbd> / <kbd class="key-hint">⏯</kbd> 开始 / 暂停</span>
+      <span><kbd class="key-hint">Enter</kbd> / <kbd class="key-hint">↑</kbd> / <kbd class="key-hint">PgUp</kbd> 计数</span>
+      <span><kbd class="key-hint">Z</kbd> / <kbd class="key-hint">↓</kbd> / <kbd class="key-hint">PgDn</kbd> 撤销</span>
       <span><kbd class="key-hint">R</kbd> 重置</span>
       <span><kbd class="key-hint">F</kbd> 全屏</span>
+      <span><kbd class="key-hint">Tab</kbd> 切换选手</span>
+      <span title="翻页笔：∧ 上翻页键 = 计数 / 进球 +1，∨ 下翻页键 = 撤销，播放/暂停键 = 开始 / 暂停，方键（Enter）= 计数 / 进球 +1；结果弹窗里 ∨ 下翻页键 / ↓ = 确定「下一轮 / 再赛一场」">翻页笔 <kbd class="key-hint">∧</kbd> 计数 · <kbd class="key-hint">∨</kbd> 撤销 · <kbd class="key-hint">⏯</kbd> 开始</span>
     </div>
     <div class="footer__note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
       </svg>
-      成绩与对抗记录仅保存在本机浏览器
+      成绩、对抗记录与名单仅保存在本机浏览器
     </div>
   </footer>
 
@@ -2635,7 +2704,7 @@
     </div>
     <div class="result__actions">
       <button class="btn btn--ghost" id="resultViewBtn" type="button" autofocus>查看成绩榜</button>
-      <button class="btn btn--lime" id="nextRoundBtn" type="button">
+      <button class="btn btn--lime" id="nextRoundBtn" type="button" title="前往下一轮（按 ↓ 或翻页笔 ∨ 下翻页键）" aria-label="下一轮（按 ↓ 或翻页笔 ∨ 下翻页键确定）">
         <span id="nextRoundLabel">下一轮</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
       </button>
@@ -2674,7 +2743,7 @@
     </div>
     <div class="result__actions team-result__actions">
       <button class="btn btn--ghost" id="teamDialogViewBtn" type="button">查看对抗记录</button>
-      <button class="btn btn--lime" id="teamDialogAgainBtn" type="button" autofocus>
+      <button class="btn btn--lime" id="teamDialogAgainBtn" type="button" autofocus title="再赛一场（按 ↓ 或翻页笔 ∨ 下翻页键）" aria-label="再赛一场（按 ↓ 或翻页笔 ∨ 下翻页键确定）">
         <span>再赛一场</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
       </button>
@@ -2826,7 +2895,7 @@
       </svg>
     </div>
     <h2 id="wipeTitle">重置本机记录？</h2>
-    <p id="wipeDesc">将删除本浏览器中保存的全部成绩、对抗记录、队伍名单与设置，恢复到初始状态，此操作无法恢复。</p>
+    <p id="wipeDesc">将删除本浏览器中保存的全部成绩、对抗记录、参赛名单与设置，恢复到初始状态，此操作无法恢复。</p>
     <div class="confirm__actions">
       <button class="btn btn--ghost" id="wipeCancelBtn" type="button">取消</button>
       <button class="btn btn--danger" id="wipeOkBtn" type="button">确认重置</button>
@@ -2865,6 +2934,8 @@
   const SETTINGS_KEY = 'drone60.settings.v1';
   const LINEUPS_KEY = 'drone60.lineup.v1';
   const TEAM_HISTORY_KEY = 'drone60.teamMatches.v1';
+  const ROSTER_KEY = 'drone60.roster.v1';
+  const MAX_ROSTER = 200;
   const MAX_TEAM_HISTORY = 80;
 
   // 红蓝团体对抗规则常量（毫秒）
@@ -2993,6 +3064,15 @@
   const emptyTitle = $('#emptyTitle');
   const emptyDesc = $('#emptyDesc');
 
+  // 参赛名单
+  const rosterBar = $('#rosterBar');
+  const rosterMeta = $('#rosterMeta');
+  const rosterChips = $('#rosterChips');
+  const rosterTemplateBtn = $('#rosterTemplateBtn');
+  const rosterImportBtn = $('#rosterImportBtn');
+  const rosterClearBtn = $('#rosterClearBtn');
+  const rosterFileInput = $('#rosterFileInput');
+
   // 页脚与提示
   const footerShortcuts = $('#footerShortcuts');
   const toastEl = $('#toast');
@@ -3090,6 +3170,7 @@
   let autoName = false;
   let newRecordId = null;
   let lastTitle = '';
+  let roster = [];                   // 导入的参赛名单（按顺序，姓名数组）
 
   // 红蓝对抗状态
   let tState = 'idle';               // idle | running | paused | finished
@@ -3584,19 +3665,23 @@
     updateFavicon();
   }
 
+  const PRESENTER_HINT = '<span title="翻页笔：∧ 上翻页键 = 计数 / 进球 +1，∨ 下翻页键 = 撤销，播放/暂停键 = 开始 / 暂停，方键（Enter）= 计数 / 进球 +1；结果弹窗里 ∨ 下翻页键 / ↓ = 确定「下一轮 / 再赛一场」">翻页笔 <kbd class="key-hint">∧</kbd> 计数 · <kbd class="key-hint">∨</kbd> 撤销 · <kbd class="key-hint">⏯</kbd> 开始</span>';
   function footerShortcutsHtml() {
     if (mode === 'match') {
-      return '<span><kbd class="key-hint">Space</kbd> 开始 / 暂停比赛</span>'
-        + '<span><kbd class="key-hint">Enter</kbd> <span>或</span> <kbd class="key-hint">↑</kbd> 进球 +1</span>'
-        + '<span><kbd class="key-hint">Z</kbd> 撤销进球</span>'
+      return '<span><kbd class="key-hint">Space</kbd> / <kbd class="key-hint">⏯</kbd> 开始 / 暂停比赛</span>'
+        + '<span><kbd class="key-hint">Enter</kbd> / <kbd class="key-hint">↑</kbd> / <kbd class="key-hint">PgUp</kbd> 进球 +1</span>'
+        + '<span><kbd class="key-hint">Z</kbd> / <kbd class="key-hint">↓</kbd> / <kbd class="key-hint">PgDn</kbd> 撤销进球</span>'
         + '<span><kbd class="key-hint">R</kbd> 重置本场</span>'
-        + '<span><kbd class="key-hint">F</kbd> 全屏</span>';
+        + '<span><kbd class="key-hint">F</kbd> 全屏</span>'
+        + PRESENTER_HINT;
     }
-    return '<span><kbd class="key-hint">Space</kbd> 开始 / 暂停</span>'
-      + '<span><kbd class="key-hint">Enter</kbd> <span>或</span> <kbd class="key-hint">↑</kbd> 计数</span>'
-      + '<span><kbd class="key-hint">Z</kbd> 撤销</span>'
+    return '<span><kbd class="key-hint">Space</kbd> / <kbd class="key-hint">⏯</kbd> 开始 / 暂停</span>'
+      + '<span><kbd class="key-hint">Enter</kbd> / <kbd class="key-hint">↑</kbd> / <kbd class="key-hint">PgUp</kbd> 计数</span>'
+      + '<span><kbd class="key-hint">Z</kbd> / <kbd class="key-hint">↓</kbd> / <kbd class="key-hint">PgDn</kbd> 撤销</span>'
       + '<span><kbd class="key-hint">R</kbd> 重置</span>'
-      + '<span><kbd class="key-hint">F</kbd> 全屏</span>';
+      + '<span><kbd class="key-hint">F</kbd> 全屏</span>'
+      + '<span><kbd class="key-hint">Tab</kbd> 切换选手</span>'
+      + PRESENTER_HINT;
   }
 
   function syncModeChrome() {
@@ -3604,6 +3689,7 @@
     app.dataset.mode = mode;
     stage.hidden = isMatch;
     teamStage.hidden = !isMatch;
+    if (rosterBar) rosterBar.hidden = isMatch;
 
     brandTitle.textContent = isMatch ? '无人机红蓝对抗赛' : `无人机${minutesWord()}分钟挑战`;
     brandEyebrow.textContent = isMatch ? 'RED vs BLUE TEAM MATCH' : 'SOLO DRONE CHALLENGE';
@@ -3736,13 +3822,18 @@
   function syncSoloUI() {
     stage.dataset.state = state;
     nameInput.disabled = state !== 'idle';
+    // 名单：空闲且输入框为空时，自动填入下一位未完成的选手
+    if (state === 'idle' && !nameInput.value.trim()) {
+      const nextRoster = nextRosterName();
+      if (nextRoster) nameInput.value = nextRoster;
+    }
     statusText.textContent = STATUS_TEXT[state];
 
     const cfg = soloStartConfig();
     startLabel.textContent = cfg.label;
     startIcon.innerHTML = ICONS[cfg.icon];
-    startBtn.title = `${cfg.label} (Space)`;
-    startBtn.setAttribute('aria-label', `${cfg.label}（空格键）`);
+    startBtn.title = `${cfg.label} (Space / 播放暂停键)`;
+    startBtn.setAttribute('aria-label', `${cfg.label}（空格键或翻页笔播放/暂停键）`);
 
     countNumber.textContent = String(count);
 
@@ -4877,8 +4968,8 @@
     const cfg = teamStartConfig();
     tmStartLabel.textContent = cfg.label;
     tmStartIcon.innerHTML = ICONS[cfg.icon];
-    tmStartBtn.title = `${cfg.label} (Space)`;
-    tmStartBtn.setAttribute('aria-label', `${cfg.label}（空格键）`);
+    tmStartBtn.title = `${cfg.label} (Space / 播放暂停键)`;
+    tmStartBtn.setAttribute('aria-label', `${cfg.label}（空格键或翻页笔播放/暂停键）`);
 
     tmLogHint.textContent = tMatch.log.length > 0
       ? `本场共 ${tMatch.log.length} 条记录`
@@ -4999,6 +5090,7 @@
         });
       }
     }
+    renderRoster();
   }
 
   /* ================= 成绩榜：对抗记录 ================= */
@@ -5265,6 +5357,385 @@
       saveRecords();
       renderSoloBoard();
       showToast('全部成绩已清空');
+    }
+  }
+
+  /* ================= 参赛名单：导入 / 模板 / 展示 ================= */
+  function normalizeRoster(arr) {
+    const out = [];
+    const seen = new Set();
+    (Array.isArray(arr) ? arr : []).forEach((item) => {
+      const name = clampText(typeof item === 'string' ? item : (item && item.name) || '', 20);
+      if (!name) return;
+      const k = nameKey(name);
+      if (seen.has(k)) return;
+      seen.add(k);
+      if (out.length < MAX_ROSTER) out.push(name);
+    });
+    return out;
+  }
+
+  function loadRoster() {
+    try {
+      const raw = window.localStorage.getItem(ROSTER_KEY);
+      return normalizeRoster(raw ? JSON.parse(raw) : []);
+    } catch (_) { return []; }
+  }
+
+  function saveRoster() {
+    try { window.localStorage.setItem(ROSTER_KEY, JSON.stringify(roster)); } catch (_) {}
+  }
+
+  function rosterHasRecord(name) {
+    const k = nameKey(name);
+    return records.some(r => nameKey(r.name) === k);
+  }
+
+  function nextRosterName() {
+    for (const n of roster) {
+      if (!rosterHasRecord(n)) return n;
+    }
+    return '';
+  }
+
+  function rosterBest(name) {
+    const k = nameKey(name);
+    let best = null;
+    for (const r of records) {
+      if (nameKey(r.name) !== k) continue;
+      if (best === null || r.count > best) best = r.count;
+    }
+    return best;
+  }
+
+  function renderRoster() {
+    if (!rosterBar || !rosterMeta || !rosterChips) return;
+    const total = roster.length;
+    if (mode !== 'solo') return;
+    if (!total) {
+      rosterMeta.textContent = '未导入名单 · 可下载模板填写后导入（Excel .xlsx 或 .csv）';
+      rosterChips.hidden = true;
+      rosterChips.innerHTML = '';
+      rosterClearBtn.hidden = true;
+      return;
+    }
+    const played = roster.filter(rosterHasRecord).length;
+    const nextName = nextRosterName();
+    let meta = `共 ${total} 人 · 已完成 ${played} 人`;
+    meta += played < total ? ` · 下一位：${nextName}` : ' · 全部已完成';
+    meta += ' · 按 Tab 切换选手';
+    rosterMeta.textContent = meta;
+    rosterClearBtn.hidden = false;
+    rosterChips.hidden = false;
+
+    const activeKey = nameKey(state === 'idle' ? nameInput.value : roundName);
+    const frag = document.createDocumentFragment();
+    roster.forEach((name, i) => {
+      const best = rosterBest(name);
+      const isCur = !!activeKey && nameKey(name) === activeKey;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rchip' + (best !== null ? ' is-done' : '') + (isCur ? ' is-current' : '');
+      btn.dataset.idx = String(i);
+      btn.title = best !== null
+        ? `${name} · 已完成，最佳 ${best} 次（点击填入本轮）`
+        : `${name} · 点击填入本轮选手`;
+      const idx = document.createElement('span');
+      idx.className = 'rchip__idx';
+      idx.textContent = String(i + 1);
+      const nm = document.createElement('span');
+      nm.className = 'rchip__name';
+      nm.textContent = name;
+      btn.append(idx, nm);
+      if (best !== null) {
+        const sc = document.createElement('span');
+        sc.className = 'rchip__score';
+        sc.textContent = `${best} 次`;
+        btn.appendChild(sc);
+      }
+      frag.appendChild(btn);
+    });
+    rosterChips.innerHTML = '';
+    rosterChips.appendChild(frag);
+    const cur = rosterChips.querySelector('.rchip.is-current');
+    if (cur) {
+      try { cur.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (_) {}
+    }
+  }
+
+  function pickRosterName(idx) {
+    if (mode !== 'solo') return;
+    if (state !== 'idle') { showToast('计时进行中，本轮结束后再切换选手'); return; }
+    const name = roster[idx];
+    if (!name) return;
+    nameInput.value = name;
+    autoName = false;
+    roundName = '';
+    renderRoster();
+    try { nameInput.focus({ preventScroll: true }); } catch (_) {}
+  }
+
+  function clearRoster() {
+    if (!roster.length) return;
+    if (!window.confirm(`确定清空已导入的 ${roster.length} 人名单吗？成绩榜上的成绩不会受影响。`)) return;
+    const wasRosterName = state === 'idle' && mode === 'solo' && roster.some(n => nameKey(n) === nameKey(nameInput.value));
+    roster = [];
+    saveRoster();
+    if (wasRosterName) nameInput.value = '';
+    renderRoster();
+    showToast('名单已清空');
+  }
+
+  function downloadRosterTemplate() {
+    const sheets = [
+      {
+        name: '名单',
+        cols: [8, 18, 24],
+        rows: [['序号', '姓名', '备注']]
+      },
+      {
+        name: '填写说明',
+        cols: [98],
+        rows: [
+          ['钱东中学科技社 · 实用工具通用表格模板填写说明'],
+          ['1. 打开「名单」工作表，从第 2 行开始逐行填写参赛选手的「姓名」，每行一人。'],
+          ['2. 「序号」可留空或自行按 1、2、3… 填写，导入时只读取「姓名」列。'],
+          ['3. 「备注」可填班级、编号等，可不填，导入时不会用到。'],
+          ['4. 请勿改动「名单」表第一行表头文字；每人姓名最多 20 个字，整份名单最多 200 人。'],
+          ['5. 填好后在页面点「导入名单」选择本文件（也支持 .csv）。同一份通用表格模板既可用于「无人机计时器」（按名单顺序轮流上场，每轮结束自动填入下一位，也可点击姓名切换），也可用于「随机分组抽签器」（随机分组、抽签）。'],
+          ['示例：姓名填「张三」，备注填「高一(3)班」。']
+        ]
+      }
+    ];
+    downloadBlob(buildWorkbook(sheets), '钱东中学科技社-实用工具-通用表格模板.xlsx');
+    showToast('模板已下载：在「名单」表填好姓名后点「导入名单」即可');
+  }
+
+  // ---- 读取 .xlsx（zip + xml），不依赖第三方库 ----
+  function readZipEntries(buf) {
+    const dv = new DataView(buf);
+    const u8 = new Uint8Array(buf);
+    let eocd = -1;
+    const minPos = Math.max(0, buf.byteLength - 22 - 65535);
+    for (let i = buf.byteLength - 22; i >= minPos; i--) {
+      if (u8[i] === 0x50 && u8[i + 1] === 0x4b && u8[i + 2] === 0x05 && u8[i + 3] === 0x06) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error('不是有效的 xlsx 文件');
+    const count = dv.getUint16(eocd + 10, true);
+    let off = dv.getUint32(eocd + 16, true);
+    const dec = new TextDecoder('utf-8');
+    const entries = {};
+    for (let i = 0; i < count; i++) {
+      if (off + 46 > buf.byteLength || dv.getUint32(off, true) !== 0x02014b50) break;
+      const method = dv.getUint16(off + 10, true);
+      const compSize = dv.getUint32(off + 20, true);
+      const nameLen = dv.getUint16(off + 28, true);
+      const extraLen = dv.getUint16(off + 30, true);
+      const cmtLen = dv.getUint16(off + 32, true);
+      const lho = dv.getUint32(off + 42, true);
+      const name = dec.decode(u8.subarray(off + 46, off + 46 + nameLen));
+      if (lho + 30 <= buf.byteLength && dv.getUint32(lho, true) === 0x04034b50) {
+        const ln = dv.getUint16(lho + 26, true);
+        const le = dv.getUint16(lho + 28, true);
+        const start = lho + 30 + ln + le;
+        entries[name] = { method, data: u8.subarray(start, start + compSize) };
+      }
+      off += 46 + nameLen + extraLen + cmtLen;
+    }
+    return entries;
+  }
+
+  async function unzipText(entries, path) {
+    const e = entries[path];
+    if (!e) return '';
+    if (e.method === 0) return new TextDecoder('utf-8').decode(e.data);
+    if (e.method !== 8) throw new Error('xlsx 压缩格式不受支持');
+    if (typeof DecompressionStream === 'undefined') {
+      throw new Error('当前浏览器不支持解析该 xlsx，请用 Excel 另存为 .csv 再导入，或换用新版 Chrome / Edge');
+    }
+    const ds = new DecompressionStream('deflate-raw');
+    const stream = new Blob([e.data]).stream().pipeThrough(ds);
+    return await new Response(stream).text();
+  }
+
+  function parseSharedStrings(xml) {
+    const out = [];
+    if (!xml) return out;
+    const doc = new DOMParser().parseFromString(xml, 'application/xml');
+    const sis = doc.getElementsByTagName('si');
+    for (let i = 0; i < sis.length; i++) {
+      const ts = sis[i].getElementsByTagName('t');
+      let s = '';
+      for (let j = 0; j < ts.length; j++) {
+        const p = ts[j].parentNode;
+        if (p && p.nodeName === 'rPh') continue;
+        s += ts[j].textContent || '';
+      }
+      out.push(s);
+    }
+    return out;
+  }
+
+  function colLettersToIndex(letters) {
+    let n = 0;
+    for (let i = 0; i < letters.length; i++) n = n * 26 + (letters.charCodeAt(i) - 64);
+    return n - 1;
+  }
+
+  function parseSheetRows(xml, shared) {
+    const rows = [];
+    if (!xml) return rows;
+    const doc = new DOMParser().parseFromString(xml, 'application/xml');
+    const rowEls = doc.getElementsByTagName('row');
+    for (let i = 0; i < rowEls.length; i++) {
+      const rAttr = parseInt(rowEls[i].getAttribute('r') || '0', 10);
+      const rIdx = rAttr > 0 ? rAttr - 1 : rows.length;
+      const arr = rows[rIdx] || (rows[rIdx] = []);
+      const cells = rowEls[i].getElementsByTagName('c');
+      let autoCol = 0;
+      for (let j = 0; j < cells.length; j++) {
+        const c = cells[j];
+        const m = /^([A-Z]+)/i.exec(c.getAttribute('r') || '');
+        const ci = m ? colLettersToIndex(m[1].toUpperCase()) : autoCol;
+        autoCol = ci + 1;
+        const t = c.getAttribute('t') || '';
+        let val = '';
+        if (t === 's') {
+          const v = c.getElementsByTagName('v')[0];
+          if (v) {
+            const idx = parseInt(v.textContent, 10);
+            val = shared[idx] || '';
+          }
+        } else if (t === 'inlineStr') {
+          const ts = c.getElementsByTagName('t');
+          for (let k = 0; k < ts.length; k++) val += ts[k].textContent || '';
+        } else if (t === 'b') {
+          const v = c.getElementsByTagName('v')[0];
+          val = v && v.textContent === '1' ? 'TRUE' : 'FALSE';
+        } else {
+          const v = c.getElementsByTagName('v')[0];
+          val = v ? (v.textContent || '') : '';
+        }
+        arr[ci] = val;
+      }
+    }
+    return rows;
+  }
+
+  async function readWorkbookRows(buf) {
+    const entries = readZipEntries(buf);
+    const shared = parseSharedStrings(entries['xl/sharedStrings.xml'] ? await unzipText(entries, 'xl/sharedStrings.xml') : '');
+    let path = '';
+    try {
+      const wb = await unzipText(entries, 'xl/workbook.xml');
+      const rels = await unzipText(entries, 'xl/_rels/workbook.xml.rels');
+      if (wb && rels) {
+        const wdoc = new DOMParser().parseFromString(wb, 'application/xml');
+        const rdoc = new DOMParser().parseFromString(rels, 'application/xml');
+        const sh = wdoc.getElementsByTagName('sheet')[0];
+        const rid = sh
+          ? (sh.getAttribute('r:id') || sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id'))
+          : '';
+        const rs = rdoc.getElementsByTagName('Relationship');
+        for (let i = 0; i < rs.length; i++) {
+          if (rs[i].getAttribute('Id') === rid) {
+            const tgt = rs[i].getAttribute('Target') || '';
+            path = tgt.charAt(0) === '/' ? tgt.slice(1) : ('xl/' + tgt.replace(/^\.\//, ''));
+            break;
+          }
+        }
+      }
+    } catch (_) {}
+    if (!path || !entries[path]) {
+      const cands = Object.keys(entries).filter(k => /^xl\/worksheets\/sheet\d+\.xml$/i.test(k)).sort();
+      path = cands[0] || '';
+    }
+    if (!path) throw new Error('xlsx 里找不到工作表');
+    return parseSheetRows(await unzipText(entries, path), shared);
+  }
+
+  function parseCsvRows(text) {
+    const src = String(text || '').replace(/^\uFEFF/, '');
+    const lines = src.split(/\r\n|\n|\r/);
+    const sample = lines.slice(0, 5).join('\n');
+    const sep = (sample.indexOf('\t') !== -1 && sample.indexOf(',') === -1) ? '\t' : (sample.indexOf(',') === -1 && sample.indexOf(';') !== -1 ? ';' : ',');
+    const rows = [];
+    lines.forEach((line) => {
+      if (!line.trim()) { rows.push([]); return; }
+      const cells = [];
+      let cur = '', q = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (q) {
+          if (ch === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+          else cur += ch;
+        } else if (ch === '"') q = true;
+        else if (ch === sep) { cells.push(cur); cur = ''; }
+        else cur += ch;
+      }
+      cells.push(cur);
+      rows.push(cells);
+    });
+    return rows;
+  }
+
+  function extractNamesFromRows(rows) {
+    const norm = (rows || []).map(r => (r || []).map(v => clampText(String(v == null ? '' : v), 20)));
+    const isNameHeader = (s) => /^(姓名|名字|选手|选手姓名|参赛选手|学生姓名|队员|成员|name)$/i.test(s) || /姓名|名字/.test(s);
+    let nameCol = -1, startRow = 0;
+    outer: for (let r = 0; r < Math.min(norm.length, 6); r++) {
+      const row = norm[r];
+      for (let c = 0; c < row.length; c++) {
+        if (isNameHeader(row[c])) { nameCol = c; startRow = r + 1; break outer; }
+      }
+    }
+    if (nameCol >= 0) {
+      return norm.slice(startRow).map(r => r[nameCol]).filter(v => v && !/^(姓名|名字)$/.test(v));
+    }
+    // 没有表头：挑文本内容最多的一列（跳过纯数字的序号/学号列）
+    const maxCols = norm.reduce((m, r) => Math.max(m, r.length), 0);
+    let bestCol = -1, bestScore = 0;
+    for (let c = 0; c < maxCols; c++) {
+      let score = 0;
+      norm.forEach((r) => {
+        const v = r[c] || '';
+        if (!v || /^(序号|编号|学号|no\.?|id)$/i.test(v)) return;
+        if (/^[\d.\-+]+$/.test(v)) return;
+        score += 1;
+      });
+      if (score > bestScore) { bestScore = score; bestCol = c; }
+    }
+    if (bestCol < 0) return [];
+    return norm.map(r => r[bestCol]).filter(v => v && !/^(序号|编号|姓名|名字|选手|name)$/i.test(v));
+  }
+
+  async function handleRosterFile(file) {
+    if (!file) return;
+    try {
+      const lower = (file.name || '').toLowerCase();
+      let rows = [];
+      if (lower.endsWith('.csv') || lower.endsWith('.txt') || lower.endsWith('.tsv')) {
+        rows = parseCsvRows(await file.text());
+      } else {
+        const buf = await file.arrayBuffer();
+        const head = new Uint8Array(buf.slice(0, 2));
+        if (head[0] === 0x50 && head[1] === 0x4b) rows = await readWorkbookRows(buf);
+        else if (lower.endsWith('.xls')) throw new Error('暂不支持旧版 .xls，请在 Excel 里另存为 .xlsx 或 .csv 再导入');
+        else rows = parseCsvRows(await file.text());
+      }
+      const names = normalizeRoster(extractNamesFromRows(rows));
+      if (!names.length) { showToast('没有读到姓名：请确认表格的「姓名」列已填写'); return; }
+      if (roster.length && !window.confirm(`已有一份 ${roster.length} 人名单，导入后将替换为新的 ${names.length} 人名单，继续吗？`)) return;
+      roster = names;
+      saveRoster();
+      if (state === 'idle' && mode === 'solo') {
+        nameInput.value = nextRosterName();
+        autoName = false;
+      }
+      renderRoster();
+      showToast(`已导入 ${names.length} 人名单：${names.slice(0, 3).join('、')}${names.length > 3 ? ' 等' : ''}`);
+    } catch (err) {
+      showToast('导入失败：' + ((err && err.message) || '文件无法读取'));
     }
   }
 
@@ -5699,6 +6170,22 @@
     }
   });
 
+  // 参赛名单：模板下载 / 导入 / 清空 / 点选
+  rosterTemplateBtn.addEventListener('click', downloadRosterTemplate);
+  rosterImportBtn.addEventListener('click', () => {
+    rosterFileInput.value = '';
+    rosterFileInput.click();
+  });
+  rosterFileInput.addEventListener('change', () => {
+    const f = rosterFileInput.files && rosterFileInput.files[0];
+    if (f) handleRosterFile(f);
+  });
+  rosterClearBtn.addEventListener('click', clearRoster);
+  rosterChips.addEventListener('click', (e) => {
+    const chip = e.target && e.target.closest ? e.target.closest('.rchip') : null;
+    if (chip) pickRosterName(Number(chip.dataset.idx));
+  });
+
   nameInput.addEventListener('keydown', (e) => {
     // 中文输入法选词时的回车不触发开始，避免误触
     if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
@@ -5845,17 +6332,26 @@
     }
   });
 
-  // 结果弹窗（对抗结果 / 单人成绩）刚打开时，忽略 Enter 的默认激活行为：
-  // 压哨瞬间操作员常连按 Enter 计分，若不拦截会直接触发弹窗里默认聚焦的“再赛一场 / 下一轮”，把成绩页闪掉。
-  // 约 0.8 秒后恢复正常键盘操作；按住 Enter 产生的重复按键始终忽略。
+  // 结果弹窗（对抗结果 / 单人成绩）的按键：
+  // 1) 刚打开时忽略 Enter 的默认激活行为：压哨瞬间操作员常连按 Enter 计分，若不拦截会直接触发弹窗里默认聚焦的“再赛一场 / 下一轮”，把成绩页闪掉。约 0.8 秒后恢复；按住 Enter 的重复按键始终忽略。
+  // 2) 弹窗打开时，↓ / PageDown（翻页笔 ∨ 下翻页键）＝ 确定「下一轮 / 再赛一场」（只忽略按住不放的重复按键）。
   document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter') return;
     const dlg = document.querySelector('dialog[open]');
     if (!dlg || (dlg !== teamDialog && dlg !== resultDialog)) return;
-    if (e.repeat || performance.now() - goalKeyGuardAt < 800) {
-      e.preventDefault();
-      e.stopPropagation();
+    if (e.key === 'Enter') {
+      if (e.repeat || performance.now() - goalKeyGuardAt < 800) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      return;
     }
+    const isDown = e.key === 'ArrowDown' || e.code === 'ArrowDown'
+      || e.key === 'PageDown' || e.code === 'PageDown';
+    if (!isDown || e.ctrlKey || e.metaKey || e.altKey) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.repeat) return;
+    dlg.close(dlg === resultDialog ? 'next' : 'again');
   }, true);
 
   document.addEventListener('keydown', (e) => {
@@ -5864,13 +6360,69 @@
 
     const target = e.target;
     const tag = target && target.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (target && target.isContentEditable)) return;
-
+    const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (target && target.isContentEditable);
     const onButton = !!(target && target.closest && target.closest('button, a'));
     const key = e.key;
     const code = e.code;
+    const noMod = !e.ctrlKey && !e.metaKey && !e.altKey;
 
-    if (code === 'Space') {
+    // ---- 翻页笔（演示遥控器）适配 ----
+    // 常见翻页笔：∧ 上翻页键 = PageUp（计数 / 进球 +1），∨ 下翻页键 = PageDown（撤销），
+    // 多媒体播放/暂停键 = MediaPlayPause（开始 / 暂停），方键 = Enter（计数 / 进球 +1）。
+    // 这些键即使焦点还在输入框里也生效（例如输完姓名直接按播放/暂停键开始本轮）。
+    const presenterCount = key === 'PageUp' || code === 'PageUp';
+    const presenterUndo = key === 'PageDown' || code === 'PageDown';
+    const presenterToggle = key === 'MediaPlayPause' || code === 'MediaPlayPause';
+    if (presenterCount || presenterUndo || presenterToggle) {
+      e.preventDefault();
+      if (!e.repeat) {
+        if (presenterToggle) {
+          // 开始/暂停后把焦点从输入框移开，后续键盘快捷键（Enter / ↑ / Z / R 等）继续有效
+          if (inField && target && typeof target.blur === 'function') target.blur();
+          if (mode === 'match') toggleTeamTimer();
+          else toggleSoloTimer();
+        } else if (presenterUndo) {
+          if (mode === 'match') undoTeamGoal();
+          else undoSoloCount();
+        } else if (mode === 'match') {
+          teamGoalAttempt();
+        } else {
+          addSoloCount();
+        }
+      }
+      return;
+    }
+    // ---- Tab 切换选手（单人模式 · 已导入名单 · 待机时）----
+    // 按 Tab 切到下一位，Shift+Tab 切到上一位，循环切换；当前名字不在名单里时从第一位开始。
+    // 切换后把焦点从输入框移开，避免后续空格 / 方向键被输入框截走。
+    if ((key === 'Tab' || code === 'Tab') && noMod && mode === 'solo' && state === 'idle' && roster.length) {
+      e.preventDefault();
+      if (!e.repeat) {
+        const curKey = nameKey(nameInput.value);
+        let idx = roster.findIndex((n) => nameKey(n) === curKey);
+        if (e.shiftKey) idx = idx <= 0 ? roster.length - 1 : idx - 1;
+        else idx = idx < 0 ? 0 : (idx + 1) % roster.length;
+        const name = roster[idx];
+        if (name) {
+          nameInput.value = name;
+          autoName = false;
+          roundName = '';
+          if (document.activeElement === nameInput) nameInput.blur();
+          renderRoster();
+        }
+      }
+      return;
+    }
+    // 部分翻页笔长按「全屏/退出」会发送 F5：拦下刷新，改为切换全屏（与 F 键一致）
+    if (key === 'F5' || code === 'F5') {
+      e.preventDefault();
+      if (!e.repeat) toggleFullscreen();
+      return;
+    }
+
+    if (inField) return;
+
+    if (code === 'Space' || key === ' ') {
       if (onButton) return; // 焦点在按钮上时交给浏览器原生触发
       e.preventDefault();
       if (!e.repeat) {
@@ -5890,16 +6442,28 @@
       return;
     }
 
-    if (key === 'ArrowUp' || code === 'NumpadAdd' || key === '+') {
+    // 方向键：↑ / ← / 小键盘 + = 计数（进球）+1；↓ = 撤销；→ = 开始 / 暂停
+    if (key === 'ArrowUp' || key === 'ArrowLeft' || key === 'ArrowDown' || key === 'ArrowRight'
+        || code === 'NumpadAdd' || key === '+') {
+      if (!noMod) return;
       e.preventDefault();
       if (!e.repeat) {
-        if (mode === 'match') teamGoalAttempt();
-        else addSoloCount();
+        if (key === 'ArrowUp' || key === 'ArrowLeft' || code === 'NumpadAdd' || key === '+') {
+          if (mode === 'match') teamGoalAttempt();
+          else addSoloCount();
+        } else if (key === 'ArrowRight') {
+          if (mode === 'match') toggleTeamTimer();
+          else toggleSoloTimer();
+        } else {
+          if (mode === 'match') undoTeamGoal();
+          else undoSoloCount();
+        }
       }
       return;
     }
 
-    if (key === 'z' || key === 'Z') {
+    // 撤销：Z / Backspace / 小键盘减号 / -
+    if (key === 'z' || key === 'Z' || (noMod && (key === 'Backspace' || key === '-' || code === 'NumpadSubtract'))) {
       e.preventDefault();
       if (!e.repeat) {
         if (mode === 'match') undoTeamGoal();
@@ -5978,6 +6542,7 @@
     prepareTeamIdle();
     updateSoundButton();
     updateFullscreenButton();
+    roster = loadRoster();
     refreshAll();
   }
 

@@ -1,15 +1,27 @@
 {
   "source": "https://qdzxkjs.top/",
-  "mirrored_at": "2026-12-30T23:29:06+0800",
+  "mirrored_at": "2027-01-03T00:05:13+0800",
   "totals": {
-    "files": 109,
-    "bytes": 217839865
+    "files": 112,
+    "bytes": 118744097
   },
   "files": {
     "atc.html": {
       "url": "https://qdzxkjs.top/atc.html",
       "bytes": 45884,
       "sha256": "6dc77b0ae54cbab5dca04819e50b3f3089744f7cacc3f74ae35e02c1d790d0da",
+      "content_type": "text/html"
+    },
+    "audio.html": {
+      "url": "https://qdzxkjs.top/audio.html",
+      "bytes": 31179,
+      "sha256": "e67abf44f07408454df24f844c3371925ec6857d4b73ec0485cbc9554ca267d9",
+      "content_type": "text/html"
+    },
+    "compress.html": {
+      "url": "https://qdzxkjs.top/compress.html",
+      "bytes": 34804,
+      "sha256": "ca0d2a4337b28e82f87316df225a324376efcb909020837aa2a22e34195f4098",
       "content_type": "text/html"
     },
     "convert.html": {
@@ -92,62 +104,62 @@
     },
     "images/live/live-20261223-1330-2.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1330-2.jpg",
-      "bytes": 6352896,
-      "sha256": "33ead4ff1bdfe12fd35bda0df28cd8b92f7a6454e52c4889db4c175f4d246c2b",
+      "bytes": 1572170,
+      "sha256": "ba77eb539db2b9479c399170a9f6917bc2745c70a1770d1355ad141c5d167b41",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1330-3.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1330-3.jpg",
-      "bytes": 4726784,
-      "sha256": "068a9a3f08a5ab8680a68af795d6c6219f9e27e2737028c08f9e22af73af1c6b",
+      "bytes": 1572174,
+      "sha256": "67f2fe1c4ee6230039657992dc92f9c8edb1c1a53ad08bd745241a22ec9a39c7",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1330-4.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1330-4.jpg",
-      "bytes": 6823936,
-      "sha256": "b574e5e2cb96901598b4f127c1c1e2af3cc0e4245705ea688a221933d08a750c",
+      "bytes": 3792210,
+      "sha256": "628d1fb0d9ee15554f698fc9e871f2426200481d9c951ff46077753af548d248",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1330-5.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1330-5.jpg",
-      "bytes": 5931008,
-      "sha256": "d1aeb7a62d040f8fa8a642d46635db4f8362339e8cd91439c6b709b7c63a3b53",
+      "bytes": 3800400,
+      "sha256": "b33c220f83049de33208ad917a19e310e6f86054bef0cbbfa011f82a3ea99c4a",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1635-1.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1635-1.jpg",
-      "bytes": 5681152,
-      "sha256": "672aba5b53992e93b36991ecb2c29dc336a3b161b8b2676b93c089c6ce031c11",
+      "bytes": 3669332,
+      "sha256": "e2ca2ae0b8949b613897145db1e7720fe67628e6e98f13f13208f7bd014e3ea2",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1635-2.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1635-2.jpg",
-      "bytes": 6004736,
-      "sha256": "87fb091efa932d5f33ea8601b01bbbfc66ed673e62e52be6c7de26a59578917f",
+      "bytes": 3669320,
+      "sha256": "2d6453a718f578ff0afc02b57816beb9cc84c82b87b674f89c5aec5e56f33cbf",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1635-3.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1635-3.jpg",
-      "bytes": 5603328,
-      "sha256": "cf8c7da145803ecb5cc8b48aa838c3d336584c01a468e8f838fcfa3e4171e5e0",
+      "bytes": 466252,
+      "sha256": "9deaae2c343f7d73b46ca21cbabf8c5b48d8356385ddeb3690dd389f52fc863b",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1635-4.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1635-4.jpg",
-      "bytes": 5099520,
-      "sha256": "b1376a05f4c21ee2f0c7c42e80b0d398e9692e98998ccf0cd03a2b84598d3678",
+      "bytes": 4455762,
+      "sha256": "71f6e67a279315c16618328f1150064e2bd8ad6b6ddae058670c577d696933ef",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1635-5.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1635-5.jpg",
-      "bytes": 5754880,
-      "sha256": "879c85b36b8f49e479f3ca88412be2b142512ebf28b233baa17fb277737e85ee",
+      "bytes": 5111124,
+      "sha256": "641b35921e069898180e463ac773f7a18576d9faefd86a9d3223b3138a9d4d9d",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1635-6.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1635-6.jpg",
-      "bytes": 5771264,
-      "sha256": "921bff8f95665caa716833ecf54c10cba1554786b6e35df35fe21e8fdaba4fae",
+      "bytes": 5111116,
+      "sha256": "34711f79a30138e458d083077d70aee78f6b12a96eae3ab4c79a76a9c45a5840",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1635-7.jpg": {
@@ -158,20 +170,20 @@
     },
     "images/live/live-20261223-1635-8.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1635-8.jpg",
-      "bytes": 5750784,
-      "sha256": "9dd28bfe385d3c2da26df3107da0d9e6b7dd5d29145613403d0e5d7bcab6340a",
+      "bytes": 1662283,
+      "sha256": "81755e85a36ac08f8b77f3c809884185506f44ba6a46b00e4863c3104d79720e",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1645-1.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1645-1.jpg",
-      "bytes": 5693440,
-      "sha256": "62fb1bae1b936521f133f411aebec9303377354fd9307b94c2e68c1c36ae80b1",
+      "bytes": 1572177,
+      "sha256": "1c85ced3841b61d017b54bb7c1ce92f706d6350c44540fd860c68c828db89d71",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1645-2.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1645-2.jpg",
-      "bytes": 6647808,
-      "sha256": "ac17a7d4d34a75342b9159f2c89e46dad4d11e10feb9503c5a5ebefd4a5b1d55",
+      "bytes": 1711437,
+      "sha256": "fd9fcf0103033461afd8de748f52c51823243d9ddc3b9428695ff5782b9d0f85",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1645-3.jpg": {
@@ -188,50 +200,50 @@
     },
     "images/live/live-20261223-1645-5.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1645-5.jpg",
-      "bytes": 6103040,
-      "sha256": "d6ac76ba0f0dc40fbb53628bbc2b7e2262f22c5031fbc620092bc7108c9ec5e0",
+      "bytes": 3407181,
+      "sha256": "7720111951e97cbdb6018102afe36ac8477f157295549ee5efcaa5feadad9c76",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1645-6.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1645-6.jpg",
-      "bytes": 5910528,
-      "sha256": "87f5bf0e5516d40b439545404c781acd74e9904dd24a6ca2703889debb3b83b7",
+      "bytes": 1310027,
+      "sha256": "3f7f97774d8d316d45df8e0c35f8e51d9398a4e07d0b328a7bbbce5b6e370f1f",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1645-7.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1645-7.jpg",
-      "bytes": 5017600,
-      "sha256": "a674290091267a6f47a277c60447a69c7b2c8f1a3330202dddb600c19c5ab1df",
+      "bytes": 1441105,
+      "sha256": "0bfb0a1e32daf6bc0201ea1e1e1294c9e847c4d89f23c96293df4ec737fcf313",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1645-8.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1645-8.jpg",
-      "bytes": 5320704,
-      "sha256": "4bb5a1eaba7f793541b6a09ea689f6bfb0d95eec4add0eb82823e2553d15d3e0",
+      "bytes": 1310031,
+      "sha256": "9ca244bf77fc787dc299776adceb77b80a7fb311ebefd94136243491b853762d",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1705-1.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1705-1.jpg",
-      "bytes": 4689920,
-      "sha256": "5777bbd6a82a6a92d4b784fdfc45dfb87b837c49b88634c43c74a0ea5e07c608",
+      "bytes": 1310035,
+      "sha256": "7c9a4186eb140810c598f0b4c85103d5f8cb6d2adbc8bafffa8e5760aa5cd9c3",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1705-10.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1705-10.jpg",
-      "bytes": 4636672,
-      "sha256": "b3154de97d11d59491ce52b5280b66d0dfb7c3f276087667bf1a8c6f32e665d0",
+      "bytes": 1367373,
+      "sha256": "350b6da26ca984a0ceccafac0296a18db26b97b0017caf9c34d3d0f3c269974a",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1705-2.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1705-2.jpg",
-      "bytes": 5672960,
-      "sha256": "3db57cd96bde21037e7c2aa48d222fdf4f346d3db82abd8f2bea838b6353efaa",
+      "bytes": 1449295,
+      "sha256": "c9ab6e08baa1083930728b50fe55f2b9271741350905dfde8822afb8e7b138e6",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1705-3.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1705-3.jpg",
-      "bytes": 5525504,
-      "sha256": "0392bc8f6677dde46776d6eb0aeb7dcae524360fb463e15d743507edcf542f58",
+      "bytes": 5342272,
+      "sha256": "07a5c44e78edbcd66f03be80ca734c562e17aea06b342cc92486934792c8ed66",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1705-4.jpg": {
@@ -242,68 +254,68 @@
     },
     "images/live/live-20261223-1705-5.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1705-5.jpg",
-      "bytes": 4759552,
-      "sha256": "504a5b93ad7ca5147d96479042681f6cc7a07fc034f01e6fc5c1f7d882fb1b56",
+      "bytes": 1654093,
+      "sha256": "be982e6632351213d0e4b3c45f5f5c24aff09b9b435bd404dbc6797d9d7eac2c",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1705-6.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1705-6.jpg",
-      "bytes": 3796992,
-      "sha256": "9524f8474d3626339755d1974501888af026917af745849a80ed851f3cabbfbe",
+      "bytes": 1703247,
+      "sha256": "81a1359eb39be851c7387920ef119fee8713dd1dcfd3f035b26655274503df11",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1705-7.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1705-7.jpg",
-      "bytes": 4734976,
-      "sha256": "934c4562640dc62a383f605af0f87e356e6479250fcecf16f07046fcc8ff2db2",
+      "bytes": 1572171,
+      "sha256": "fda77e4b5e1334f188498eb02b798f4c19b2f5e85a0643d41c22c2018fc0221e",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1705-8.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1705-8.jpg",
-      "bytes": 4882432,
-      "sha256": "929d7e1ef24b719818096dbb9cb07c335968a96e8998450a924e0cd66bdd57fb",
+      "bytes": 1572171,
+      "sha256": "c3eee655d6af792e48598c60c9abeada077518c61fa297f18b48583a0c4a2db2",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1705-9.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1705-9.jpg",
-      "bytes": 4788224,
-      "sha256": "067b44e722728fcefdff11c855bd69e52bd16c1343ecff33f9d486861bee0cfb",
+      "bytes": 1572177,
+      "sha256": "3483d3e40757f335fa61bdec2eb589cd96b498f01062e79a5dda2a34e3fd0d02",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1725-1.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1725-1.jpg",
-      "bytes": 6336512,
-      "sha256": "457c831e7908998a7fe59d1b8a73a9859854896de61a3a821ecd08feab0ac908",
+      "bytes": 1613123,
+      "sha256": "5c7f56cf3b2b094b5ce58ec295753c9f3f61b7b1c9e841dfe3bf2960cef6f5ac",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1725-2.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1725-2.jpg",
-      "bytes": 6475776,
-      "sha256": "e9a5bcc6c399aaf4051fb6a2264d58dddfcef949c85770b03cfa866e1902a2b1",
+      "bytes": 4349705,
+      "sha256": "dc66759f63d4c76473766f5af8db66399e3681a1245ec255b938557c57a2a8e4",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1725-3.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1725-3.jpg",
-      "bytes": 5484544,
-      "sha256": "db373bdf7978677f8d65c68c285593035f08c1b124c8d10f27224de632d01472",
+      "bytes": 1785171,
+      "sha256": "8b88505bbbcf134429af638fda46d7a8cd9dacbee0788985fd55b4aae22c00da",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1725-4.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1725-4.jpg",
-      "bytes": 6299648,
-      "sha256": "ff2d4a489049d34e3c90e25735e1d8e992834c8af2fe57ee49ed051d9d81924c",
+      "bytes": 1441107,
+      "sha256": "a3688232bb74af9eda32b07f4589044e9f68e1537f5a72de2f9889b7cec86e9a",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1725-5.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1725-5.jpg",
-      "bytes": 4235264,
-      "sha256": "e816e4a15932a41d4ed40dc2a95f8556b99c89ef8c0fba509ea33b7722ecf284",
+      "bytes": 1441103,
+      "sha256": "147702956cb4e80b409e725a3f00753e5e5232c5fb15df5aa2e987c9f061b849",
       "content_type": "image/jpeg"
     },
     "images/live/live-20261223-1725-6.jpg": {
       "url": "https://qdzxkjs.top/images/live/live-20261223-1725-6.jpg",
-      "bytes": 3911680,
-      "sha256": "0c98d445080c815904c3e840d7b13e473b423751584f6fcfbc7e23a435a476cd",
+      "bytes": 1334601,
+      "sha256": "7eacac2f87fc1ea16fbc7c81860e4af2c36a1d875b5f6b976f30d227419acdfa",
       "content_type": "image/jpeg"
     },
     "images/live/thumbs/live-20261223-1330-1.jpg": {
@@ -591,13 +603,13 @@
     "index.html": {
       "url": "https://qdzxkjs.top/index.html",
       "bytes": 23999,
-      "sha256": "971d7477c31dd8c591066f8d3480c8c809cc7c012ec3f3d7f2878411c3755429",
+      "sha256": "bfae612dc9ddd6407ed44e617756585c7fbcb3541bc639b534956dcd76049e6c",
       "content_type": "text/html"
     },
     "join.html": {
       "url": "https://qdzxkjs.top/join.html",
       "bytes": 16777,
-      "sha256": "72341eda0ed4f93517131af43853e17423e730197c0ad58f52a0090415d6441b",
+      "sha256": "ff7449b69c5473b41c031eeded440a728f0e711b3c4f3cd8344e7828ca8e5667",
       "content_type": "text/html"
     },
     "live-data.js": {
@@ -609,7 +621,7 @@
     "live.html": {
       "url": "https://qdzxkjs.top/live.html",
       "bytes": 11456,
-      "sha256": "4b1a273ae5b33f58b341d4524b5b50aa89eeaa73671d00204904edb27a05efbf",
+      "sha256": "4b886df4ba53895296ed2d3b84b56cf88d4062c449f939b55363d3bef23f74ab",
       "content_type": "text/html"
     },
     "live.js": {
@@ -621,7 +633,13 @@
     "news.html": {
       "url": "https://qdzxkjs.top/news.html",
       "bytes": 20210,
-      "sha256": "c489e4bfd498deaaca4cbef4f3967734c77a37d6d7a91f3e68dee7d51af58aef",
+      "sha256": "d4e0f361c1fa30e8cf0274788a0a2bfab89d726097cb2bd964f4433fc422eda9",
+      "content_type": "text/html"
+    },
+    "random.html": {
+      "url": "https://qdzxkjs.top/random.html",
+      "bytes": 89815,
+      "sha256": "a3b5d32abf0971b08e2d11135707ee5bf794e98842e2c9bc67fb6542ab44b34c",
       "content_type": "text/html"
     },
     "robots.txt": {
@@ -638,26 +656,26 @@
     },
     "sitemap.xml": {
       "url": "https://qdzxkjs.top/sitemap.xml",
-      "bytes": 1363,
-      "sha256": "27031ef860855079b2bf8bf5accdd036eeb1d8dc87b45c95afd4b4ec3956f795",
+      "bytes": 1841,
+      "sha256": "ad49635f8fa792abe67c016d32094d9f2b3758b6aba317409a611592f3208542",
       "content_type": "application/xml"
     },
     "style.css": {
       "url": "https://qdzxkjs.top/style.css",
-      "bytes": 115615,
-      "sha256": "d01acd53ba17bfde38500ee8a61750a93e73a8a3064b06ca2c51c473b2123a91",
+      "bytes": 115884,
+      "sha256": "d0203981f1507f40e2f195331d951ab4fb100600a05b73ebc23577936a6ba14d",
       "content_type": "text/css"
     },
     "timer.html": {
       "url": "https://qdzxkjs.top/timer.html",
-      "bytes": 239256,
-      "sha256": "a02f08825ecae67c6dc8d16c21c02d57d40cd842dee0a0c1dbce5573a21db298",
+      "bytes": 265389,
+      "sha256": "30d71112a0b678cbd525f87ed9c920291bceb4ec62bd338c0c7d45eef7066ef6",
       "content_type": "text/html"
     },
     "tools.html": {
       "url": "https://qdzxkjs.top/tools.html",
-      "bytes": 12407,
-      "sha256": "cd571ca96ab0fb1bf5d007b9f3bb2fd70fcee3e8127bcb20fac771940424026d",
+      "bytes": 16280,
+      "sha256": "9f2616dbe303e901acfc471b48e51b9a6070ea3bb0924a6ab2829394569618d3",
       "content_type": "text/html"
     }
   },
